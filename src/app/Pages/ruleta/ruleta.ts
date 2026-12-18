@@ -1,17 +1,28 @@
-
-import { Component, ElementRef, ViewChild, AfterViewInit, OnDestroy, signal, } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  ViewChild,
+  AfterViewInit,
+  OnDestroy,
+  signal,
+  computed,
+  effect,
+  inject,
+} from '@angular/core';
 import { PixelSnow } from '../pixel-snow/pixel-snow';
-
+// Ajusta la ruta según dónde guardes el servicio
+import { NavidadAudioService } from '../Services/navidad-audio.service';
 export interface OpcionNavidad {
   etiqueta: string;
   color: string;
 }
 
-export interface BannerPublicidad {
-  imagenUrl: string;
-  titulo: string;
-  enlace?: string;
+export interface ImagenLateral {
+  url: string;
+  alt: string;
 }
+
+type Tema = 'oscuro' | 'claro';
 
 @Component({
   selector: 'app-ruleta',
@@ -21,6 +32,8 @@ export interface BannerPublicidad {
   styleUrl: './ruleta.css',
 })
 export class Ruleta implements AfterViewInit, OnDestroy {
+
+  private readonly audio = inject(NavidadAudioService);
 
   @ViewChild('wheelCanvas', { static: true })
   canvasRef!: ElementRef<HTMLCanvasElement>;
@@ -50,41 +63,76 @@ marlem`);
   ganador = signal<OpcionNavidad | null>(null);
   sonidoActivo = signal(true);
 
-  // Publicidad
-  publicidadIzquierda = signal<BannerPublicidad>({
-    imagenUrl: '',
-    titulo: 'Patrocinador',
+  // Imágenes laterales (arriba del árbol y del muñeco).
+  // Deja url vacía para ver el recuadro de ejemplo, o pon null para ocultar el espacio.
+  imagenIzquierda = signal<ImagenLateral | null>({
+    url: 'assets/img/lateral-izquierda.webp',
+    alt: 'Imagen izquierda',
   });
 
-  publicidadDerecha = signal<BannerPublicidad>({
-    imagenUrl: '',
-    titulo: 'Oferta destacada',
+  imagenDerecha = signal<ImagenLateral | null>({
+    url: 'assets/img/lateral-derecha.webp',
+    alt: 'Imagen derecha',
   });
+
+  // Tema claro / oscuro (se recuerda en localStorage)
+  tema = signal<Tema>(this.temaGuardado());
+  esOscuro = computed(() => this.tema() === 'oscuro');
+
+  // Decoración (guirnalda de luces y confeti del modal)
+  readonly luces = Array.from({ length: 28 }, (_, i) => i);
+  readonly confeti = Array.from({ length: 36 }, (_, i) => i);
 
   // Configuración visual
-  private readonly TAMANO = 620;
+  private readonly TAMANO = 720;
 
-  private readonly PALETA = [
-    '#1769AA',
-    '#123B70',
-    '#087E9B',
-    '#263C85',
-    '#155E75',
-    '#334A9B',
-    '#0E7490',
-    '#1E40AF',
-  ];
+  // Rojo, verde, azul emenet y dorado
+  private readonly PALETA = ['#C8102E', '#0F7B4F', '#0B4E94', '#E0A526'];
+
+  // Símbolos que acompañan a cada nombre
+  private readonly SIMBOLOS = ['❄\uFE0E', '✦', '❅'];
 
   private anguloActual = 0;
   private indiceGanador = -1;
 
   private animacionId: number | null = null;
   private ultimoIndiceTick = -1;
-
-  private audioCtx: AudioContext | null = null;
+  private ultimoTickMs = 0;
 
   constructor() {
+    // Sincroniza el botón de sonido con el servicio de audio
+    effect(() => {
+      this.audio.activo = this.sonidoActivo();
+    });
+
+    // Redibuja la rueda al cambiar de tema
+    effect(() => {
+      this.tema();
+      if (this.canvasRef) this.dibujarRuleta();
+    });
+
     this.aplicarListaDesdeTexto(this.textoNombres());
+  }
+
+  // --------------------------------------------------
+  // TEMA
+  // --------------------------------------------------
+
+  alternarTema(): void {
+    const nuevo: Tema = this.esOscuro() ? 'claro' : 'oscuro';
+    this.tema.set(nuevo);
+
+    try {
+      localStorage.setItem('ruleta-tema', nuevo);
+    } catch { /* sin almacenamiento disponible */ }
+  }
+
+  private temaGuardado(): Tema {
+    try {
+      return localStorage.getItem('ruleta-tema') === 'claro' ? 'claro' : 'oscuro';
+    } catch {
+      return 'oscuro';
+    }
   }
 
   // --------------------------------------------------
@@ -99,8 +147,6 @@ marlem`);
     if (this.animacionId !== null) {
       cancelAnimationFrame(this.animacionId);
     }
-
-    this.audioCtx?.close();
   }
 
   // --------------------------------------------------
@@ -126,10 +172,16 @@ marlem`);
     const lista = nombres
       .map(nombre => nombre.trim())
       .filter(nombre => nombre.length > 0)
-      .map((nombre, i) => ({
-        etiqueta: nombre,
-        color: this.PALETA[i % this.PALETA.length],
-      }));
+      .map((nombre, i, arr) => {
+        let color = this.PALETA[i % this.PALETA.length];
+
+        // Evita que el último y el primer sector tengan el mismo color
+        if (i === arr.length - 1 && arr.length > 1 && i % this.PALETA.length === 0) {
+          color = this.PALETA[1];
+        }
+
+        return { etiqueta: nombre, color };
+      });
 
     this.opciones.set(lista);
 
@@ -169,31 +221,36 @@ marlem`);
 
     if (!ctx) return;
 
+    const oscuro = this.esOscuro();
     const items = this.opciones();
     const total = items.length;
     const size = this.TAMANO;
+    const k = size / 620; // factor de escala para mantener proporciones
 
     const dpr = window.devicePixelRatio || 1;
 
-    canvas.width = size * dpr;
-    canvas.height = size * dpr;
+    // Solo redimensiona si cambió (evita trabajo extra en cada frame)
+    if (canvas.width !== Math.round(size * dpr)) {
+      canvas.width = Math.round(size * dpr);
+      canvas.height = Math.round(size * dpr);
+    }
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
     ctx.clearRect(0, 0, size, size);
 
     const centro = size / 2;
-    const radioExterior = centro - 12;
-    const radioInterior = 65;
+    const radioExterior = centro - 6 * k;
+    const radioInterior = 70 * k;
+    const banda = 16 * k;
 
     if (total === 0) {
       ctx.beginPath();
       ctx.arc(centro, centro, radioExterior, 0, Math.PI * 2);
-      ctx.fillStyle = '#172337';
+      ctx.fillStyle = oscuro ? '#172337' : '#e2e8f0';
       ctx.fill();
 
       ctx.fillStyle = '#64748b';
-      ctx.font = 'bold 22px sans-serif';
+      ctx.font = `bold ${22 * k}px sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText('SIN PARTICIPANTES', centro, centro);
@@ -208,90 +265,159 @@ marlem`);
     ctx.translate(centro, centro);
     ctx.rotate(this.anguloActual * Math.PI / 180);
 
-    // Dibujar segmentos
+    // ---- Sectores ----
     items.forEach((item, i) => {
 
       const inicio = i * arco - Math.PI / 2;
       const fin = inicio + arco;
 
-      // Segmento
       ctx.beginPath();
       ctx.moveTo(0, 0);
       ctx.arc(0, 0, radioExterior, inicio, fin);
       ctx.closePath();
 
-      ctx.fillStyle = item.color;
+      const grad = ctx.createRadialGradient(0, 0, radioInterior, 0, 0, radioExterior);
+      grad.addColorStop(0, this.mezclar(item.color, 0, 0.35));
+      grad.addColorStop(0.6, item.color);
+      grad.addColorStop(1, this.mezclar(item.color, 255, 0.14));
+
+      ctx.fillStyle = grad;
       ctx.fill();
 
-      ctx.strokeStyle = 'rgba(255,255,255,0.22)';
-      ctx.lineWidth = 1.2;
-      ctx.stroke();
-
-      // Separadores
+      // Separador
       ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.lineTo(
-        Math.cos(inicio) * radioExterior,
-        Math.sin(inicio) * radioExterior
-      );
-
-      ctx.strokeStyle = 'rgba(255,255,255,0.2)';
-      ctx.lineWidth = 1;
+      ctx.moveTo(Math.cos(inicio) * radioInterior, Math.sin(inicio) * radioInterior);
+      ctx.lineTo(Math.cos(inicio) * radioExterior, Math.sin(inicio) * radioExterior);
+      ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+      ctx.lineWidth = 1.5 * k;
       ctx.stroke();
 
-      // Nombre
+      // Contenido del sector
       ctx.save();
-
       ctx.rotate(inicio + arco / 2);
-
-      ctx.textAlign = 'right';
       ctx.textBaseline = 'middle';
 
+      const claro = this.esColorClaro(item.color);
+
+      // Símbolo navideño
+      ctx.textAlign = 'center';
+      ctx.font = `${Math.round(17 * k)}px Arial`;
+      ctx.fillStyle = claro ? 'rgba(58,36,0,0.75)' : 'rgba(255,255,255,0.8)';
+      ctx.fillText(
+        this.SIMBOLOS[i % this.SIMBOLOS.length],
+        radioExterior - banda - 14 * k,
+        0
+      );
+
+      // Nombre
       const fontSize = Math.max(
-        7,
-        Math.min(13, Math.floor((arco * radioExterior) * 0.42))
+        10 * k,
+        Math.min(24 * k, Math.floor(arco * radioExterior * 0.4))
       );
 
+      ctx.textAlign = 'right';
       ctx.font = `bold ${fontSize}px Arial`;
+      ctx.fillStyle = claro ? '#3a2400' : '#ffffff';
 
-      ctx.fillStyle = '#ffffff';
+      if (!claro) {
+        ctx.shadowColor = 'rgba(0,0,0,0.55)';
+        ctx.shadowBlur = 3 * k;
+      }
 
-      ctx.shadowColor = 'rgba(0,0,0,0.65)';
-      ctx.shadowBlur = 3;
+      const xFin = radioExterior - banda - 34 * k;
+      const maxAncho = xFin - (radioInterior + 14 * k);
 
-      const maxAncho = radioExterior - radioInterior - 15;
-
-      const nombre = this.ajustarTexto(
-        ctx,
-        item.etiqueta,
-        maxAncho
+      ctx.fillText(
+        this.ajustarTexto(ctx, item.etiqueta.toUpperCase(), maxAncho),
+        xFin,
+        0
       );
-
-      ctx.fillText(nombre, radioExterior - 15, 0);
 
       ctx.restore();
     });
 
-    ctx.restore();
-
-    // Borde exterior
+    // ---- Banda exterior con "luces" ----
     ctx.beginPath();
-    ctx.arc(centro, centro, radioExterior, 0, Math.PI * 2);
-
-    ctx.strokeStyle = '#94a3b8';
-    ctx.lineWidth = 4;
-    ctx.stroke();
-
-    // Centro decorativo
-    ctx.beginPath();
-    ctx.arc(centro, centro, radioInterior - 5, 0, Math.PI * 2);
-
-    ctx.fillStyle = '#101827';
+    ctx.arc(0, 0, radioExterior, 0, Math.PI * 2);
+    ctx.arc(0, 0, radioExterior - banda, 0, Math.PI * 2, true);
+    ctx.fillStyle = oscuro ? '#06182b' : '#ffffff';
     ctx.fill();
 
-    ctx.strokeStyle = 'rgba(255,255,255,0.3)';
-    ctx.lineWidth = 2;
+    const rLuz = radioExterior - banda / 2;
+
+    for (let i = 0; i < total; i++) {
+      const a = i * arco - Math.PI / 2;
+      const color = i % 2 === 0 ? '#FDE68A' : '#FCA5A5';
+
+      ctx.beginPath();
+      ctx.arc(Math.cos(a) * rLuz, Math.sin(a) * rLuz, 3.4 * k, 0, Math.PI * 2);
+      ctx.fillStyle = color;
+      ctx.shadowColor = color;
+      ctx.shadowBlur = 8 * k;
+      ctx.fill();
+
+      // Luz pequeña en medio de cada sector
+      const m = a + arco / 2;
+      ctx.beginPath();
+      ctx.arc(Math.cos(m) * rLuz, Math.sin(m) * rLuz, 1.8 * k, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,255,255,0.65)';
+      ctx.shadowBlur = 0;
+      ctx.fill();
+    }
+
+    ctx.shadowBlur = 0;
+    ctx.restore();
+
+    // ---- Borde dorado ----
+    ctx.beginPath();
+    ctx.arc(centro, centro, radioExterior, 0, Math.PI * 2);
+    ctx.strokeStyle = oscuro ? '#FCD34D' : '#D4A017';
+    ctx.lineWidth = 3 * k;
     ctx.stroke();
+
+    // ---- Brillo de cristal (fijo, no gira) ----
+    const brillo = ctx.createRadialGradient(
+      centro * 0.72, centro * 0.6, 0,
+      centro * 0.72, centro * 0.6, radioExterior * 0.95
+    );
+    brillo.addColorStop(0, 'rgba(255,255,255,0.22)');
+    brillo.addColorStop(1, 'rgba(255,255,255,0)');
+
+    ctx.beginPath();
+    ctx.arc(centro, centro, radioExterior, 0, Math.PI * 2);
+    ctx.fillStyle = brillo;
+    ctx.fill();
+
+    // ---- Centro (queda detrás del botón GIRAR) ----
+    ctx.beginPath();
+    ctx.arc(centro, centro, radioInterior - 4 * k, 0, Math.PI * 2);
+    ctx.fillStyle = oscuro ? '#0b1626' : '#ffffff';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(252,211,77,0.7)';
+    ctx.lineWidth = 2 * k;
+    ctx.stroke();
+  }
+
+  /** Mezcla un color hex con un tono (0 = negro, 255 = blanco). */
+  private mezclar(hex: string, tono: number, factor: number): string {
+    const n = parseInt(hex.slice(1), 16);
+    const r = (n >> 16) & 255;
+    const g = (n >> 8) & 255;
+    const b = n & 255;
+
+    const m = (c: number) => Math.round(c + (tono - c) * factor);
+
+    return `rgb(${m(r)}, ${m(g)}, ${m(b)})`;
+  }
+
+  /** Indica si el color es claro (para usar texto oscuro encima). */
+  private esColorClaro(hex: string): boolean {
+    const n = parseInt(hex.slice(1), 16);
+    const r = (n >> 16) & 255;
+    const g = (n >> 8) & 255;
+    const b = n & 255;
+
+    return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.6;
   }
 
   private ajustarTexto(
@@ -329,7 +455,8 @@ marlem`);
 
     if (total < 2) return;
 
-    this.iniciarAudio();
+    // Se llama dentro del click, así el navegador permite el audio
+    this.audio.inicioGiro();
 
     const pasoGrados = 360 / total;
 
@@ -373,7 +500,7 @@ marlem`);
       this.anguloActual =
         inicio + (destino - inicio) * ease;
 
-      // Detectar movimiento de segmentos
+      // Detectar cambio de sector bajo el puntero
       const anguloNormalizado =
         ((360 - (this.anguloActual % 360)) + 360) % 360;
 
@@ -382,7 +509,12 @@ marlem`);
 
       if (indiceActual !== this.ultimoIndiceTick) {
         this.ultimoIndiceTick = indiceActual;
-        this.tocarTick();
+
+        // Limita a un tick cada 45 ms para que no suene a ruido al inicio
+        if (ahora - this.ultimoTickMs > 45) {
+          this.ultimoTickMs = ahora;
+          this.audio.tick();
+        }
       }
 
       this.dibujarRuleta();
@@ -403,75 +535,10 @@ marlem`);
 
         this.ganador.set(items[indice]);
 
-        this.tocarResultado();
+        this.audio.ganador();
       }
     };
 
     this.animacionId = requestAnimationFrame(animar);
   }
-
-  // --------------------------------------------------
-  // SONIDOS
-  // --------------------------------------------------
-
-  private iniciarAudio(): void {
-
-    if (!this.sonidoActivo()) return;
-
-    if (!this.audioCtx) {
-      this.audioCtx = new AudioContext();
-    }
-
-    if (this.audioCtx.state === 'suspended') {
-      void this.audioCtx.resume();
-    }
-  }
-
-  private reproducirTono(
-    frecuencia: number,
-    duracion: number,
-    volumen: number
-  ): void {
-
-    if (!this.sonidoActivo() || !this.audioCtx) return;
-
-    const ahora = this.audioCtx.currentTime;
-
-    const oscilador = this.audioCtx.createOscillator();
-    const ganancia = this.audioCtx.createGain();
-
-    oscilador.type = 'sine';
-
-    oscilador.frequency.setValueAtTime(
-      frecuencia,
-      ahora
-    );
-
-    ganancia.gain.setValueAtTime(volumen, ahora);
-
-    ganancia.gain.exponentialRampToValueAtTime(
-      0.001,
-      ahora + duracion
-    );
-
-    oscilador.connect(ganancia);
-    ganancia.connect(this.audioCtx.destination);
-
-    oscilador.start(ahora);
-    oscilador.stop(ahora + duracion);
-  }
-
-  private tocarTick(): void {
-    this.reproducirTono(1100, 0.045, 0.025);
-  }
-
-  private tocarResultado(): void {
-
-    this.reproducirTono(660, 0.25, 0.12);
-
-    setTimeout(() => {
-      this.reproducirTono(880, 0.35, 0.12);
-    }, 150);
-  }
-
 }

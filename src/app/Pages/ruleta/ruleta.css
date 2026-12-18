@@ -1,83 +1,422 @@
-/* Rejilla tecnológica sutil */
-.tech-grid {
-    background-image:
-        linear-gradient(to right, rgba(125, 211, 252, 0.08) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(125, 211, 252, 0.08) 1px, transparent 1px);
-    background-size: 36px 36px;
-    mask-image: radial-gradient(circle at 50% 45%, black 35%, transparent 85%);
+/* =========================================================
+   RULETA NAVIDEÑA — reemplaza TODO el contenido de ruleta.css
+   Temas por variables CSS: data-tema="oscuro" | "claro"
+   ========================================================= */
+
+:host { display: block; }
+
+/* ---------- Tokens de tema ---------- */
+.ruleta-shell {
+    --orb-a: rgba(239, 68, 68, 0.10);
+    --orb-b: rgba(52, 211, 153, 0.09);
+    --orb-c: rgba(252, 211, 77, 0.08);
+
+    --panel: linear-gradient(160deg, rgba(16, 48, 79, 0.97), rgba(8, 25, 45, 0.98) 55%, rgba(42, 13, 22, 0.96));
+    --text: #f8fafc;
+    --text-soft: #9fb0c5;
+    --accent: #fcd34d;
+    --glass: rgba(255, 255, 255, 0.06);
+    --glass-hover: rgba(255, 255, 255, 0.14);
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --input-bg: #040d18;
+    --backdrop: rgba(2, 8, 18, 0.72);
+    --bezel-inner: #04101f;
+    --name-grad: linear-gradient(90deg, #fde68a, #ffffff, #fca5a5, #86efac, #fde68a);
+
+    color: var(--text);
+    background: #030b16;
+    transition: color 0.4s;
 }
 
-/* Micro-vibración del puntero mientras gira */
-.wheel-pointer.pointer-tick {
-    transform-origin: top center;
-    animation: pointer-wobble 0.16s ease-in-out infinite alternate;
+.ruleta-shell[data-tema='claro'] {
+    --orb-a: rgba(239, 68, 68, 0.14);
+    --orb-b: rgba(34, 197, 94, 0.13);
+    --orb-c: rgba(251, 191, 36, 0.20);
+
+    --panel: linear-gradient(160deg, #ffffff, #f2f8fe 60%, #fff1f2);
+    --text: #10243a;
+    --text-soft: #54697f;
+    --accent: #b45309;
+    --glass: rgba(255, 255, 255, 0.75);
+    --glass-hover: #ffffff;
+    --glass-border: rgba(16, 36, 58, 0.14);
+    --input-bg: #f1f5f9;
+    --backdrop: rgba(214, 231, 247, 0.72);
+    --bezel-inner: #ffffff;
+    --name-grad: linear-gradient(90deg, #b91c1c, #b45309, #15803d, #0b4e94, #b91c1c);
 }
 
-@keyframes pointer-wobble {
-    0% {
-        transform: translateX(-50%) rotate(-7deg);
-    }
-    100% {
-        transform: translateX(-50%) rotate(7deg);
-    }
-}
+/* ---------- Fondo ---------- */
+.nv-bg { transition: opacity 0.6s ease; }
+.nv-bg-dark  { background: radial-gradient(ellipse at 50% 20%, #0d3558 0%, #061426 50%, #020812 100%); opacity: 1; }
+.nv-bg-light { background: radial-gradient(ellipse at 50% 15%, #ffffff 0%, #e6f1fb 45%, #cde2f4 100%); opacity: 0; }
+.ruleta-shell[data-tema='claro'] .nv-bg-light { opacity: 1; }
+.nv-orb { transition: background 0.6s; }
 
-/* Halo sutil alrededor del botón central cuando está listo */
-.center-spin-btn:not(:disabled)::after {
-    content: "";
-    position: absolute;
-    inset: -6px;
+/* ---------- Botones flotantes ---------- */
+.nv-btn {
+    display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    height: 2.5rem; min-width: 2.5rem; padding: 0 0.85rem;
     border-radius: 9999px;
-    border: 1.5px solid rgba(103, 232, 249, 0.45);
-    animation: ring-pulse 2.2s ease-out infinite;
+    border: 1px solid var(--glass-border);
+    background: var(--glass);
+    color: var(--text);
+    font-size: 0.85rem;
+    backdrop-filter: blur(12px);
+    cursor: pointer;
+    transition: transform 0.15s, background 0.2s, border-color 0.2s;
+}
+.nv-btn:hover { background: var(--glass-hover); border-color: var(--accent); }
+.nv-btn:active { transform: scale(0.92); }
+.nv-btn:disabled { opacity: 0.4; pointer-events: none; }
+.nv-count { font-weight: 800; color: var(--accent); }
+.nv-soft { color: var(--text-soft); }
+
+/* ---------- Animaciones base ---------- */
+@keyframes nv-spin   { to { transform: rotate(360deg); } }
+@keyframes nv-float  { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes nv-twinkle { 0%, 100% { opacity: 0.25; transform: scale(0.7); } 50% { opacity: 1; transform: scale(1.25); } }
+@keyframes nv-pop    { 0% { transform: scale(0) rotate(-120deg); opacity: 0; } 100% { transform: scale(1) rotate(0); opacity: 1; } }
+@keyframes nv-fade   { from { opacity: 0; } to { opacity: 1; } }
+@keyframes nv-pop-in { 0% { transform: scale(0.6) translateY(30px); opacity: 0; } 100% { transform: scale(1) translateY(0); opacity: 1; } }
+@keyframes nv-bell   { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(14deg); } }
+@keyframes nv-sway   { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+@keyframes nv-swing  { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes nv-tick   { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(7deg); } }
+@keyframes nv-bounce { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-10px) rotate(4deg); } }
+@keyframes nv-border { 0% { background-position: 0% 50%; } 100% { background-position: 300% 50%; } }
+@keyframes nv-shine  { 0% { background-position: 0% 50%; } 100% { background-position: 250% 50%; } }
+@keyframes nv-stripe { to { background-position: 56px 0; } }
+@keyframes nv-pulse  { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(1.7); opacity: 0; } }
+@keyframes nv-sweep  { 0% { transform: translateX(-120%) skewX(-20deg); } 60%, 100% { transform: translateX(260%) skewX(-20deg); } }
+
+.nv-pop { display: inline-block; animation: nv-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.nv-pop-in { animation: nv-pop-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.nv-float { animation: nv-float 6s ease-in-out infinite; }
+.nv-sway { display: inline-block; transform-origin: 50% 100%; animation: nv-sway 5s ease-in-out infinite; }
+.nv-bell { display: inline-block; transform-origin: 50% 0; animation: nv-bell 2.4s ease-in-out infinite; }
+.nv-backdrop { background: var(--backdrop); backdrop-filter: blur(10px); animation: nv-fade 0.3s ease both; }
+
+/* ---------- Decoración lateral ---------- */
+.nv-side {
+    position: absolute;
+    bottom: 3%;
+    z-index: 5;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    width: clamp(130px, 15vw, 230px);
+    pointer-events: none;
+    filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.35));
+}
+.nv-side-row { display: flex; align-items: flex-end; }
+
+/* Logo flotante sin marco */
+.nv-side-img {
+    width: 150%;
+    aspect-ratio: 3 / 4;
+    padding: 1rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    animation: nv-float 7s ease-in-out infinite;
+}
+
+.nv-side-img img {
+    display: block;
+    width: 150%;
+    height: 150%;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.25));
+}
+
+
+.nv-side-empty {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.35rem;
+    width: 100%; height: 100%;
+    border-radius: 1rem;
+    border: 2px dashed var(--glass-border);
+    background: var(--panel);
+    color: var(--text-soft);
+    text-align: center;
+}
+.nv-side-empty span { font-size: 2rem; }
+.nv-side-empty small { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* ---------- Halo y destellos ---------- */
+.nv-halo {
+    position: absolute; inset: -9%;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, #ef4444, #fcd34d, #34d399, #38bdf8, #ef4444);
+    filter: blur(46px);
+    opacity: 0.28;
+    animation: nv-spin 14s linear infinite;
+    pointer-events: none;
+    transition: opacity 0.4s;
+}
+.nv-halo.fast { animation-duration: 3s; opacity: 0.48; }
+.ruleta-shell[data-tema='claro'] .nv-halo { opacity: 0.38; }
+
+.nv-orbit { animation: nv-spin 40s linear infinite; }
+.nv-orbit.fast { animation-duration: 8s; }
+.nv-spark {
+    color: #fde68a;
+    font-size: 1.1rem;
+    text-shadow: 0 0 10px rgba(253, 230, 138, 0.9);
+    animation: nv-twinkle 2.2s ease-in-out infinite;
+}
+.ruleta-shell[data-tema='claro'] .nv-spark { color: #f59e0b; }
+
+/* ---------- Corona navideña ---------- */
+.nv-wreath {
+    --w: 26px;
+    position: absolute; inset: -22px;
+    border-radius: 50%;
+    pointer-events: none;
+    background:
+        radial-gradient(farthest-side, transparent 78%, rgba(0, 0, 0, 0.35)),
+        repeating-conic-gradient(from 0deg, #14532d 0 5deg, #166534 5deg 10deg, #15803d 10deg 15deg, #0f3d22 15deg 20deg);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - var(--w)), #000 calc(100% - var(--w) + 1px));
+            mask: radial-gradient(farthest-side, transparent calc(100% - var(--w)), #000 calc(100% - var(--w) + 1px));
+}
+.nv-wreath::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-conic-gradient(from 2.5deg, transparent 0 3deg, rgba(190, 242, 100, 0.2) 3deg 4deg, transparent 4deg 9deg);
+}
+
+/* ---------- Bisel ---------- */
+.nv-bezel {
+    padding: 4px;
+    background: linear-gradient(135deg, #fde68a, #f59e0b 35%, #fff7d6 55%, #b45309);
+    box-shadow: 0 0 60px rgba(251, 191, 36, 0.25), 0 25px 60px rgba(0, 0, 0, 0.35);
+}
+.nv-bezel-inner { background: var(--bezel-inner); transition: background 0.4s; }
+
+/* ---------- Luces ---------- */
+.garland-bulb {
+    display: inline-block;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    animation: bulb-glow 1.6s ease-in-out infinite;
+}
+.garland-bulb.bulb-fast { animation-duration: 0.45s; }
+.bulb-red   { background: #f87171; --glow: rgba(248, 113, 113, 0.95); }
+.bulb-gold  { background: #fcd34d; --glow: rgba(252, 211, 77, 0.95); }
+.bulb-green { background: #34d399; --glow: rgba(52, 211, 153, 0.95); }
+
+@keyframes bulb-glow {
+    0%, 100% { opacity: 0.4; box-shadow: 0 0 2px var(--glow); }
+    50%      { opacity: 1;   box-shadow: 0 0 14px 3px var(--glow); }
+}
+
+/* ---------- Puntero ---------- */
+.nv-pin-wrap { transform-origin: 50% 0; }
+.nv-pin-tick { animation: nv-tick 0.18s ease-in-out infinite; }
+.nv-pin {
+    width: 2.4rem; height: 2.4rem;
+    border-radius: 50% 50% 0 50%;
+    transform: rotate(45deg);
+    display: grid; place-items: center;
+    background: linear-gradient(135deg, #fde68a, #f59e0b 60%, #b45309);
+    box-shadow: 0 6px 18px rgba(245, 158, 11, 0.55), inset 0 2px 3px rgba(255, 255, 255, 0.6);
+}
+.nv-pin > span { transform: rotate(-45deg); color: #991b1b; font-size: 1rem; line-height: 1; }
+
+/* ---------- Botón central: bola navideña ---------- */
+.nv-ornament {
+    border: 2px solid rgba(253, 230, 138, 0.75);
+    background: radial-gradient(circle at 30% 28%, #ff8a8a 0, #e11d2e 35%, #8f0f1c 75%, #4a0610 100%);
+    box-shadow: 0 0 36px rgba(248, 113, 113, 0.5), inset 0 -8px 14px rgba(0, 0, 0, 0.35), inset 0 2px 3px rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+    transform-origin: 50% 0;
+    transition: filter 0.2s;
+}
+.nv-ornament-idle { animation: nv-swing 3.5s ease-in-out infinite; }
+.nv-ornament:hover:not(:disabled) { filter: brightness(1.15); }
+.nv-ornament:active:not(:disabled) { filter: brightness(0.9); }
+.nv-ornament:disabled { cursor: not-allowed; }
+
+.nv-cap {
+    position: absolute; top: -13px; left: 50%;
+    width: 30%; height: 14px;
+    transform: translateX(-50%);
+    border-radius: 3px 3px 1px 1px;
+    background: linear-gradient(#fde68a, #b45309);
+}
+.nv-cap::after {
+    content: '';
+    position: absolute; top: -10px; left: 50%;
+    width: 12px; height: 12px;
+    transform: translateX(-50%);
+    border: 2px solid #fbbf24;
+    border-radius: 50%;
+}
+.nv-gloss {
+    position: absolute; top: 9%; left: 16%;
+    width: 38%; height: 22%;
+    border-radius: 50%;
+    transform: rotate(-25deg);
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.6), transparent);
+}
+.nv-pulse {
+    position: absolute; inset: 0;
+    border-radius: 50%;
+    border: 2px solid #f87171;
+    animation: nv-pulse 2s ease-out infinite;
     pointer-events: none;
 }
 
-@keyframes ring-pulse {
-    0% {
-        transform: scale(0.96);
-        opacity: 0.75;
-    }
-    100% {
-        transform: scale(1.18);
-        opacity: 0;
-    }
+/* ---------- Modal del ganador ---------- */
+.nv-modal-border {
+    padding: 2px;
+    border-radius: 30px;
+    background: linear-gradient(120deg, #ef4444, #fcd34d, #34d399, #38bdf8, #ef4444);
+    background-size: 300% 300%;
+    box-shadow: 0 0 80px rgba(251, 191, 36, 0.28), 0 30px 90px rgba(0, 0, 0, 0.45);
+    animation: nv-pop-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both, nv-border 6s linear infinite;
+}
+.nv-modal-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 28px;
+    padding: 2.25rem 2rem 2rem;
+    text-align: center;
+    background: var(--panel);
+    color: var(--text);
+}
+.nv-candy {
+    position: absolute; left: 0; right: 0; height: 10px;
+    background: repeating-linear-gradient(45deg, #dc2626 0 14px, #ffffff 14px 28px);
+    background-size: 56px 100%;
+    animation: nv-stripe 2s linear infinite;
+}
+.nv-candy-top { top: 0; }
+.nv-candy-bottom { bottom: 0; }
+
+.nv-lights-row {
+    position: absolute; top: 18px; left: 0; right: 0;
+    display: flex; justify-content: space-between;
+    padding: 0 1.5rem;
+}
+.nv-lights-row::before {
+    content: '';
+    position: absolute; left: 0; right: 0; top: 4px; height: 1px;
+    background: var(--glass-border);
+}
+.nv-lights-row .garland-bulb { position: relative; width: 9px; height: 9px; }
+
+.nv-gift {
+    display: inline-block;
+    font-size: 3.6rem;
+    line-height: 1;
+    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.35));
+    animation: nv-bounce 1.4s ease-in-out infinite;
+}
+.nv-chip {
+    display: inline-flex; align-items: center;
+    padding: 0.4rem 1rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(252, 211, 77, 0.4);
+    background: rgba(252, 211, 77, 0.12);
+    color: var(--accent);
+    font-size: 0.65rem; font-weight: 800;
+    letter-spacing: 0.26em; text-transform: uppercase;
+}
+.nv-winner-name {
+    font-size: clamp(2.2rem, 7vw, 3.6rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    text-transform: capitalize;
+    background: var(--name-grad);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+            background-clip: text;
+    color: transparent;
+    animation: nv-shine 4s linear infinite;
+}
+.nv-divider { display: flex; align-items: center; gap: 0.75rem; }
+.nv-divider span { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--glass-border), transparent); }
+.nv-divider b { color: var(--accent); font-weight: 400; }
+
+.nv-btn-primary {
+    position: relative; overflow: hidden;
+    width: 100%; margin-top: 1.75rem; padding: 1rem;
+    border: 0; border-radius: 14px;
+    background: linear-gradient(90deg, #ef4444, #e11d48);
+    color: #fff;
+    font-size: 0.75rem; font-weight: 800;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    box-shadow: 0 12px 30px rgba(225, 29, 72, 0.38);
+    cursor: pointer;
+    transition: transform 0.15s, filter 0.2s;
+}
+.nv-btn-primary:hover { filter: brightness(1.1); }
+.nv-btn-primary:active { transform: scale(0.98); }
+.nv-btn-primary::after {
+    content: '';
+    position: absolute; top: 0; bottom: 0; left: 0; width: 40%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+    animation: nv-sweep 3s ease-in-out infinite;
 }
 
-/* Entrada con rebote suave al mostrar el ganador */
-.winner-card,
-.modal-pop {
-    animation: card-pop 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+/* ---------- Editor de participantes ---------- */
+.nv-panel {
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.4);
+}
+.nv-input {
+    background: var(--input-bg);
+    color: var(--text);
+    border: 1px solid var(--glass-border);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.nv-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(252, 211, 77, 0.18); }
+.nv-input::placeholder { color: var(--text-soft); opacity: 0.6; }
+
+.nv-btn-gold {
+    width: 100%; margin-top: 1.25rem; padding: 0.9rem;
+    border: 0; border-radius: 12px;
+    background: linear-gradient(90deg, #fcd34d, #f59e0b);
+    color: #2a1600;
+    font-size: 0.75rem; font-weight: 800;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    cursor: pointer;
+    transition: transform 0.15s, filter 0.2s;
+}
+.nv-btn-gold:hover { filter: brightness(1.08); }
+.nv-btn-gold:active { transform: scale(0.98); }
+
+/* ---------- Confeti ---------- */
+.confetti {
+    position: absolute; top: -16px;
+    width: 8px; height: 14px;
+    border-radius: 2px;
+    opacity: 0;
+    animation: confetti-fall linear infinite;
+}
+.c-red   { background: #f87171; }
+.c-gold  { background: #fcd34d; }
+.c-green { background: #34d399; }
+.c-white { background: #f1f5f9; }
+.ruleta-shell[data-tema='claro'] .c-white { background: #38bdf8; }
+
+@keyframes confetti-fall {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10%  { opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0.9; }
 }
 
-@keyframes card-pop {
-    0% {
-        opacity: 0;
-        transform: translateY(10px) scale(0.96);
-    }
-    100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-
-/* Barrido de luz en la tarjeta del ganador */
-.shimmer-sweep {
-    background: linear-gradient(
-        115deg,
-        transparent 20%,
-        rgba(255, 255, 255, 0.55) 50%,
-        transparent 80%
-    );
-    transform: translateX(-120%);
-    animation: sweep 2.4s ease-in-out 0.15s forwards;
-}
-
-@keyframes sweep {
-    0% {
-        transform: translateX(-120%);
-    }
-    100% {
-        transform: translateX(120%);
+/* ---------- Accesibilidad: menos movimiento ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .nv-float, .nv-halo, .nv-orbit, .nv-spark, .nv-bell, .nv-sway, .nv-ornament-idle,
+    .nv-gift, .nv-candy, .nv-winner-name, .nv-btn-primary::after, .nv-pulse, .garland-bulb, .confetti {
+        animation: none !important;
     }
 }

@@ -1,328 +1,389 @@
-<div class="ruleta-shell relative isolate min-h-[100dvh] lg:h-[100dvh] flex flex-col overflow-x-hidden lg:overflow-hidden bg-[#040b14] text-slate-100 select-none">
+<div class="ruleta-shell relative isolate h-[100dvh] flex items-center justify-center overflow-hidden select-none"
+    [attr.data-tema]="tema()">
 
-    <!-- FONDO AMBIENTAL MINIMALISTA -->
     <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,#0b2e52_0%,#051221_48%,#030911_100%)]"></div>
-        <div class="cyber-grid absolute inset-0 opacity-[0.22]"></div>
+        <div class="nv-bg nv-bg-dark absolute inset-0"></div>
+        <div class="nv-bg nv-bg-light absolute inset-0"></div>
 
-        <!-- Luces difusas sutiles -->
-        <div class="ambient-orb-1 absolute -top-44 left-1/4 w-[520px] h-[520px] rounded-full bg-cyan-500/[0.11] blur-[140px]"></div>
-        <div class="ambient-orb-2 absolute -bottom-40 right-1/4 w-[480px] h-[480px] rounded-full bg-[#0B4E94]/20 blur-[140px]"></div>
+        <div class="nv-orb absolute -top-40 left-[15%] w-[520px] h-[520px] rounded-full blur-[150px]"
+            style="background: var(--orb-a)"></div>
+        <div class="nv-orb absolute -bottom-40 right-[15%] w-[520px] h-[520px] rounded-full blur-[150px]"
+            style="background: var(--orb-b)"></div>
+        <div class="nv-orb absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70vmin] h-[70vmin] rounded-full blur-[110px]"
+            style="background: var(--orb-c)"></div>
 
-        <app-pixel-snow
-            color="#dbeafe"
-            [density]="65"
-            [speed]="0.45"
-            [wind]="0.18"
-            [pixelSize]="2"
-            [glow]="true"
-            [mouseInteraction]="true">
-        </app-pixel-snow>
+        @if (esOscuro()) {
+        <app-pixel-snow color="#e0f2fe" [density]="70" [speed]="0.45" [wind]="0.18" [pixelSize]="2" [glow]="true"
+            [mouseInteraction]="true"></app-pixel-snow>
+        } @else {
+        <app-pixel-snow color="#7ab8f5" [density]="55" [speed]="0.4" [wind]="0.15" [pixelSize]="2" [glow]="false"
+            [mouseInteraction]="true"></app-pixel-snow>
+        }
     </div>
 
-    <!-- BARRA SUPERIOR MINIMALISTA -->
-    <header class="relative z-20 shrink-0 px-4 sm:px-7 pt-3 sm:pt-4">
-        <div class="max-w-[1440px] mx-auto h-14 sm:h-16 px-4 sm:px-5 rounded-2xl border border-white/[0.08] bg-[#071628]/60 backdrop-blur-xl flex items-center justify-between gap-4 shadow-[0_8px_32px_rgba(0,0,0,0.28)]">
+    <!-- DECORACIÓN LATERAL -->
+    <div class="nv-side left-[3%] hidden lg:flex">
+        <div class="nv-side-img" style="animation-delay: -3s">
+            <img src="../../../assets/img/emenetLogo.webp" alt="">
+        </div>
+        <div class="nv-side-row">
+            <span class="nv-sway text-7xl lg:text-8xl">
+                <svg class="nv-sway w-[4.5rem] h-[4.5rem] lg:w-24 lg:h-24 shrink-0 drop-shadow-md" viewBox="0 0 64 64"
+                    fill="none" xmlns="http://w3.org" aria-label="Árbol de Navidad">
+                    <!-- Tronco -->
+                    <rect x="27" y="50" width="10" height="10" rx="1.5" fill="#78350F" />
+                    <!-- Capas del árbol -->
+                    <path d="M32 10L12 34H22L10 46H20L8 54H56L44 46H54L42 34H52L32 10Z" fill="#15803D" />
+                    <path d="M32 10L15 32H49L32 10Z" fill="#16A34A" />
+                    <!-- Estrella -->
+                    <path
+                        d="M32 3L34.2 8.2L39.8 8.7L35.5 12.4L36.8 17.9L32 15L27.2 17.9L28.5 12.4L24.2 8.7L29.8 8.2L32 3Z"
+                        fill="#FACC15" />
+                    <!-- Esferas -->
+                    <circle cx="26" cy="26" r="2.2" fill="#EF4444" />
+                    <circle cx="37" cy="29" r="2.2" fill="#3B82F6" />
+                    <circle cx="22" cy="40" r="2.5" fill="#FACC15" />
+                    <circle cx="34" cy="41" r="2.5" fill="#EF4444" />
+                    <circle cx="43" cy="49" r="2.5" fill="#A855F7" />
+                    <circle cx="19" cy="50" r="2.5" fill="#38BDF8" />
+                </svg>
+            </span>
+            <span class="text-4xl lg:text-5xl -ml-2">
+                <svg class="w-9 h-9 lg:w-12 lg:h-12 -ml-2 shrink-0 drop-shadow-md" viewBox="0 0 64 64" fill="none"
+                    xmlns="http://w3.org" aria-label="Regalo">
+                    <!-- Caja -->
+                    <rect x="12" y="26" width="40" height="32" rx="3" fill="#DC2626" />
+                    <!-- Tapa -->
+                    <rect x="9" y="19" width="46" height="9" rx="2.5" fill="#EF4444" />
+                    <!-- Listón vertical y horizontal -->
+                    <rect x="28" y="19" width="8" height="39" fill="#FACC15" />
+                    <rect x="12" y="38" width="40" height="7" fill="#FACC15" />
+                    <!-- Moño -->
+                    <path d="M32 19C32 19 21 19 19 13C17 7 25 6 30 13L32 19Z" fill="#EAB308" />
+                    <path d="M32 19C32 19 43 19 45 13C47 7 39 6 34 13L32 19Z" fill="#FACC15" />
+                </svg>
+            </span>
+        </div>
+    </div>
 
-            <!-- MARCA -->
-            <div class="flex items-center gap-3 min-w-0">
-                <div class="w-9 h-9 shrink-0 rounded-xl bg-white/95 flex items-center justify-center p-1.5 shadow-[0_0_24px_rgba(56,189,248,0.18)]">
-                    <img
-                        src="assets/img/emenetLogo.webp"
-                        alt="EMENET"
-                        class="w-full h-full object-contain">
-                </div>
+    <div class="nv-side right-[3%] hidden lg:flex">
+    
+        <div class="nv-side-img" style="animation-delay: -3s">
+            <img src="../../../assets/img/emenetLogo.webp" alt="">
+        </div>
+        
+        <div class="nv-side-row">
+            <span class="text-4xl lg:text-5xl -mr-2">
+                <svg class="w-9 h-9 lg:w-12 lg:h-12 -ml-2 shrink-0 drop-shadow-md" viewBox="0 0 64 64" fill="none"
+                    xmlns="http://w3.org" aria-label="Regalo">
+                    <!-- Caja -->
+                    <rect x="12" y="26" width="40" height="32" rx="3" fill="#DC2626" />
+                    <!-- Tapa -->
+                    <rect x="9" y="19" width="46" height="9" rx="2.5" fill="#EF4444" />
+                    <!-- Listón vertical y horizontal -->
+                    <rect x="28" y="19" width="8" height="39" fill="#FACC15" />
+                    <rect x="12" y="38" width="40" height="7" fill="#FACC15" />
+                    <!-- Moño -->
+                    <path d="M32 19C32 19 21 19 19 13C17 7 25 6 30 13L32 19Z" fill="#EAB308" />
+                    <path d="M32 19C32 19 43 19 45 13C47 7 39 6 34 13L32 19Z" fill="#FACC15" />
+                </svg>
+            </span>
+            <span class="nv-sway text-7xl lg:text-8xl" style="animation-delay: -2s">
+                <svg class="nv-sway w-[4.5rem] h-[4.5rem] lg:w-24 lg:h-24 shrink-0 drop-shadow-md"
+                    style="animation-delay: -2s" viewBox="0 0 64 64" fill="none" xmlns="http://w3.org"
+                    aria-label="Muñeco de nieve">
+                    <!-- Brazos de rama -->
+                    <path d="M18 35L8 27M11 30L8 34M13 31L13 26" stroke="#78350F" stroke-width="2.5"
+                        stroke-linecap="round" />
+                    <path d="M46 35L56 27M53 30L56 34M51 31L51 26" stroke="#78350F" stroke-width="2.5"
+                        stroke-linecap="round" />
+                    <!-- Cuerpo inferior y medio -->
+                    <circle cx="32" cy="48" r="13" fill="#F8FAFC" />
+                    <circle cx="32" cy="33" r="10" fill="#F8FAFC" />
+                    <!-- Cabeza -->
+                    <circle cx="32" cy="20" r="8" fill="#FFFFFF" />
+                    <!-- Bufanda -->
+                    <path d="M24 26.5C27 28.5 37 28.5 40 26.5" stroke="#DC2626" stroke-width="4"
+                        stroke-linecap="round" />
+                    <path d="M36 27.5L38 37" stroke="#DC2626" stroke-width="3.5" stroke-linecap="round" />
+                    <!-- Sombrero -->
+                    <rect x="21" y="12" width="22" height="2.5" rx="1.2" fill="#1E293B" />
+                    <rect x="25" y="4" width="14" height="8" rx="1.5" fill="#1E293B" />
+                    <rect x="25" y="10" width="14" height="2" fill="#DC2626" />
+                    <!-- Ojos, nariz y botones -->
+                    <circle cx="29.5" cy="18.5" r="1.2" fill="#0F172A" />
+                    <circle cx="34.5" cy="18.5" r="1.2" fill="#0F172A" />
+                    <path d="M32 20.5L38 22L32 23Z" fill="#F97316" />
+                    <circle cx="32" cy="33" r="1.4" fill="#0F172A" />
+                    <circle cx="32" cy="38" r="1.4" fill="#0F172A" />
+                    <circle cx="32" cy="46" r="1.4" fill="#0F172A" />
+                </svg>
 
-                <div class="flex items-center gap-3 min-w-0">
-                    <div class="leading-none">
-                        <p class="text-base sm:text-lg font-extrabold tracking-tight text-white">
-                            emenet
-                        </p>
-                        <p class="text-[8px] tracking-[0.3em] text-cyan-300/90 font-semibold mt-0.5">
-                            COMUNICACIONES
-                        </p>
-                    </div>
+            </span>
+        </div>
+    </div>
 
-                    <span class="hidden md:inline-block h-5 w-px bg-white/10"></span>
+    <!-- CONTROLES FLOTANTES -->
+    <div class="absolute top-4 right-4 z-30 flex items-center gap-2">
+        <button type="button" class="nv-btn" (click)="mostrarEditor.set(!mostrarEditor())" [disabled]="girando()"
+            aria-label="Editar participantes">
+            <span>Participantes</span>
+            <span class="nv-count tabular-nums">{{ opciones().length }}</span>
+        </button>
 
-                    <span class="hidden md:inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-300/90">
-                        <span class="w-1.5 h-1.5 rounded-full bg-cyan-300 shadow-[0_0_8px_#67e8f9]"></span>
-                        Sorteo Navidad
-                    </span>
-                </div>
+        <button type="button" class="nv-btn inline-flex items-center justify-center"
+            (click)="sonidoActivo.set(!sonidoActivo())"
+            [attr.aria-label]="sonidoActivo() ? 'Desactivar sonido' : 'Activar sonido'">
+            @if (sonidoActivo()) {
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fill-opacity="0.2" />
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+            } @else {
+            <svg class="w-6 h-6 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fill-opacity="0.2" />
+                <line x1="23" y1="9" x2="17" y2="15" />
+                <line x1="17" y1="9" x2="23" y2="15" />
+            </svg>
+            }
+        </button>
+
+
+        <button type="button" class="nv-btn inline-flex items-center justify-center" (click)="alternarTema()"
+            [attr.aria-label]="esOscuro() ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'">
+            @if (esOscuro()) {
+            <svg class="nv-pop w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" fill="currentColor" fill-opacity="0.2" />
+            </svg>
+            } @else {
+            <svg class="nv-pop w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" fill="currentColor" fill-opacity="0.2" />
+                <path d="M12 2v2" />
+                <path d="M12 20v2" />
+                <path d="m4.93 4.93 1.41 1.41" />
+                <path d="m17.66 17.66 1.41 1.41" />
+                <path d="M2 12h2" />
+                <path d="M20 12h2" />
+                <path d="m6.34 17.66-1.41 1.41" />
+                <path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+            }
+        </button>
+
+    </div>
+
+    <!-- RULETA -->
+    <div class="relative z-10 w-[min(80vw,74dvh,700px)] aspect-square" [class.nv-float]="!girando()">
+
+        <!-- Halo de color -->
+        <div class="nv-halo" [class.fast]="girando()"></div>
+
+        <!-- Destellos orbitando -->
+        <div class="nv-orbit absolute -inset-[10%] pointer-events-none" [class.fast]="girando()">
+            @for (s of [0,1,2,3,4,5,6,7]; track s) {
+            <div class="absolute inset-0" [style.transform]="'rotate(' + (s * 45) + 'deg)'">
+                <span class="nv-spark absolute top-0 left-1/2 -translate-x-1/2"
+                    [style.animation-delay]="(s * 0.35) + 's'">{{ s % 2 === 0 ? '✦' : '❄' }}</span>
             </div>
+            }
+        </div>
 
-            <!-- ACCIONES -->
-            <div class="flex items-center gap-2 shrink-0">
-                <button
-                    type="button"
-                    (click)="mostrarEditor.set(!mostrarEditor())"
-                    [disabled]="girando()"
-                    class="group flex items-center gap-2.5 h-9 px-3.5 rounded-xl border border-white/[0.09] bg-white/[0.04] hover:bg-white/[0.09] hover:border-cyan-300/35 active:scale-[0.98] transition-all disabled:opacity-40 disabled:pointer-events-none cursor-pointer">
-                    <span class="w-1.5 h-1.5 rounded-full bg-cyan-300 group-hover:scale-125 transition-transform"></span>
-                    <span class="hidden sm:inline text-xs font-medium tracking-wide text-slate-200">
-                        Participantes
-                    </span>
-                    <span class="text-xs font-bold text-cyan-300 tabular-nums">
-                        {{ opciones().length }}
-                    </span>
-                </button>
+        <!-- Corona navideña -->
+        <div class="nv-wreath"></div>
 
-                <button
-                    type="button"
-                    (click)="sonidoActivo.set(!sonidoActivo())"
-                    [attr.aria-label]="sonidoActivo() ? 'Desactivar sonido' : 'Activar sonido'"
-                    class="w-9 h-9 rounded-xl border border-white/[0.09] bg-white/[0.04] hover:bg-white/[0.09] hover:border-cyan-300/35 active:scale-95 transition-all flex items-center justify-center text-sm cursor-pointer">
-                    {{ sonidoActivo() ? '🔊' : '🔇' }}
-                </button>
+        <!-- Bisel dorado + canvas -->
+        <div class="nv-bezel absolute inset-0 rounded-full">
+            <div class="nv-bezel-inner w-full h-full rounded-full p-1.5">
+                <canvas #wheelCanvas class="block w-full h-full rounded-full"></canvas>
             </div>
         </div>
-    </header>
 
-    <!-- MODAL EDITOR DE PARTICIPANTES -->
-    @if (mostrarEditor()) {
-        <div class="fixed inset-0 z-[60] bg-[#02070e]/75 backdrop-blur-lg flex items-center justify-center p-4">
-            <div class="modal-enter w-full max-w-xl max-h-[88dvh] flex flex-col rounded-3xl bg-[#08192d]/95 border border-white/[0.12] shadow-[0_30px_90px_rgba(0,0,0,0.75)] overflow-hidden">
+        <!-- Guirnalda de luces sobre la corona -->
+        <div class="absolute inset-0 pointer-events-none">
+            @for (i of luces; track i) {
+            <div class="absolute -inset-3.5" [style.transform]="'rotate(' + (i * 360 / luces.length) + 'deg)'">
+                <span class="garland-bulb absolute top-0 left-1/2 -translate-x-1/2" [class.bulb-red]="i % 3 === 0"
+                    [class.bulb-gold]="i % 3 === 1" [class.bulb-green]="i % 3 === 2" [class.bulb-fast]="girando()"
+                    [style.animation-delay]="(i % 6) * 0.18 + 's'"></span>
+            </div>
+            }
+        </div>
 
-                <div class="px-6 py-5 border-b border-white/[0.08] flex items-start justify-between gap-4 shrink-0">
-                    <div>
-                        <p class="text-[10px] uppercase tracking-[0.26em] text-cyan-300 font-bold">
-                            Configuración
-                        </p>
-                        <h2 class="text-xl font-bold tracking-tight text-white mt-1">
-                            Lista de participantes
-                        </h2>
-                    </div>
+        <!-- Campanas y regalo sobre la corona -->
+        <div
+            class="absolute left-[10%] bottom-[10%] -translate-x-1/2 translate-y-1/2 z-20 pointer-events-none drop-shadow-lg">
+            <svg class="nv-bell w-[1.875rem] h-[1.875rem] sm:w-9 sm:h-9" viewBox="0 0 64 64" fill="none"
+                xmlns="http://w3.org" aria-hidden="true">
+                <!-- Argolla superior -->
+                <circle cx="32" cy="10" r="4" stroke="#D97706" stroke-width="3.5" />
+                <!-- Badajo -->
+                <circle cx="32" cy="52" r="5.5" fill="#B45309" />
+                <!-- Cuerpo de la campana -->
+                <path
+                    d="M32 13C21 13 15 21 15 33C15 41 10 45 8 47C7 48 8 50 10 50H54C56 50 57 48 56 47C54 45 49 41 49 33C49 21 43 13 32 13Z"
+                    fill="#FACC15" />
+                <!-- Reflejo dorado -->
+                <path d="M23 19C19.5 23 18.5 28 18.5 34" stroke="#FEF08A" stroke-width="3" stroke-linecap="round" />
+                <!-- Borde inferior -->
+                <path d="M10 47H54" stroke="#EAB308" stroke-width="2.5" stroke-linecap="round" />
+            </svg>
+        </div>
 
-                    <button
-                        type="button"
-                        (click)="mostrarEditor.set(false)"
-                        aria-label="Cerrar"
-                        class="w-8 h-8 rounded-full bg-white/[0.06] hover:bg-white/[0.14] text-slate-300 hover:text-white transition flex items-center justify-center text-xs cursor-pointer">
-                        ✕
-                    </button>
-                </div>
+        <div
+            class="absolute right-[10%] bottom-[10%] translate-x-1/2 translate-y-1/2 z-20 pointer-events-none drop-shadow-lg">
+            <svg class="nv-bell w-[1.875rem] h-[1.875rem] sm:w-9 sm:h-9" style="animation-delay: -1.2s"
+                viewBox="0 0 64 64" fill="none" xmlns="http://w3.org" aria-hidden="true">
+                <!-- Argolla superior -->
+                <circle cx="32" cy="10" r="4" stroke="#D97706" stroke-width="3.5" />
+                <!-- Badajo -->
+                <circle cx="32" cy="52" r="5.5" fill="#B45309" />
+                <!-- Cuerpo de la campana -->
+                <path
+                    d="M32 13C21 13 15 21 15 33C15 41 10 45 8 47C7 48 8 50 10 50H54C56 50 57 48 56 47C54 45 49 41 49 33C49 21 43 13 32 13Z"
+                    fill="#FACC15" />
+                <!-- Reflejo dorado -->
+                <path d="M23 19C19.5 23 18.5 28 18.5 34" stroke="#FEF08A" stroke-width="3" stroke-linecap="round" />
+                <!-- Borde inferior -->
+                <path d="M10 47H54" stroke="#EAB308" stroke-width="2.5" stroke-linecap="round" />
+            </svg>
+        </div>
 
-                <div class="p-6 overflow-y-auto flex-1">
-                    <div class="flex items-center justify-between mb-2.5">
-                        <label for="listaParticipantes" class="text-xs font-medium text-slate-300">
-                            Un nombre por línea o separados por comas
-                        </label>
-                        <span class="text-xs font-bold text-cyan-300 tabular-nums">
-                            {{ opciones().length }} activos
-                        </span>
-                    </div>
+        <div
+            class="absolute left-1/2 -bottom-5 -translate-x-1/2 z-20 pointer-events-none text-3xl sm:text-4xl drop-shadow-lg">
+            <svg class="w-9 h-9 lg:w-12 lg:h-12 -ml-2 shrink-0 drop-shadow-md" viewBox="0 0 64 64" fill="none"
+                xmlns="http://w3.org" aria-label="Regalo">
+                <!-- Caja -->
+                <rect x="12" y="26" width="40" height="32" rx="3" fill="#DC2626" />
+                <!-- Tapa -->
+                <rect x="9" y="19" width="46" height="9" rx="2.5" fill="#EF4444" />
+                <!-- Listón vertical y horizontal -->
+                <rect x="28" y="19" width="8" height="39" fill="#FACC15" />
+                <rect x="12" y="38" width="40" height="7" fill="#FACC15" />
+                <!-- Moño -->
+                <path d="M32 19C32 19 21 19 19 13C17 7 25 6 30 13L32 19Z" fill="#EAB308" />
+                <path d="M32 19C32 19 43 19 45 13C47 7 39 6 34 13L32 19Z" fill="#FACC15" />
+            </svg>
+        </div>
 
-                    <textarea
-                        id="listaParticipantes"
-                        rows="9"
-                        [value]="textoNombres()"
-                        (input)="aplicarListaDesdeTexto($any($event.target).value)"
-                        placeholder="Ana Pérez&#10;Carlos Mendoza&#10;Lucía Ramírez..."
-                        class="w-full resize-y min-h-[180px] rounded-2xl bg-[#040d18] border border-white/[0.1] focus:border-cyan-400/70 focus:ring-2 focus:ring-cyan-400/15 outline-none p-4 text-sm text-white placeholder:text-slate-600 font-mono leading-relaxed transition">
-                    </textarea>
-
-                    <button
-                        type="button"
-                        (click)="mostrarEditor.set(false)"
-                        class="w-full mt-5 py-3.5 rounded-xl bg-gradient-to-r from-cyan-400 to-sky-400 hover:brightness-110 active:scale-[0.99] text-[#04101f] text-xs font-extrabold uppercase tracking-[0.2em] shadow-[0_10px_28px_rgba(34,211,238,0.25)] transition cursor-pointer">
-                        Aplicar lista
-                    </button>
-                </div>
+        <!-- Puntero: pin dorado con estrella -->
+        <div class="absolute -top-[42px] inset-x-0 z-30 flex justify-center pointer-events-none">
+            <div class="nv-pin-wrap" [class.nv-pin-tick]="girando()">
+                <div class="nv-pin"><span>★</span></div>
             </div>
         </div>
-    }
 
-    <!-- ÁREA PRINCIPAL -->
-    <main class="relative z-10 flex-1 min-h-0 w-full max-w-[1440px] mx-auto px-4 sm:px-7 py-3 sm:py-4 flex flex-col gap-3">
+        <!-- Botón central: bola navideña -->
+        <div class="absolute inset-0 z-20 flex items-center justify-center pointer-events-none">
+            <button type="button"
+                class="nv-ornament pointer-events-auto relative w-[22%] max-w-[136px] aspect-square rounded-full flex items-center justify-center"
+                [class.nv-ornament-idle]="!girando()" (click)="girar()" [disabled]="girando() || opciones().length < 2">
 
-        <!-- BANNER NAVIDEÑO MINIMALISTA -->
-        <section class="shrink-0 relative h-[56px] sm:h-[68px] lg:h-[74px] w-full rounded-2xl overflow-hidden border border-white/[0.09] bg-[#071628]/50 backdrop-blur-md">
-            <img
-                src="assets/img/banner-navidad.webp"
-                alt="EMENET les desea feliz navidad"
-                class="w-full h-full object-cover opacity-95">
-            <div class="banner-scan absolute inset-0 pointer-events-none"></div>
-        </section>
+                <span class="nv-cap"></span>
+                <span class="nv-gloss"></span>
 
-        <!-- GRID: RULETA + PANEL DE RESULTADO -->
-        <section class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-[minmax(0,1.35fr)_minmax(330px,0.65fr)] gap-4 lg:gap-5 items-stretch">
+                @if (!girando() && opciones().length >= 2) {
+                <span class="nv-pulse"></span>
+                }
 
-            <!-- ESCENARIO DE LA RULETA -->
-            <div class="relative rounded-3xl border border-white/[0.08] bg-[#07172a]/45 backdrop-blur-xl p-4 sm:p-6 flex flex-col items-center justify-center min-h-[340px] overflow-hidden">
+                @if (girando()) {
+                <img src="assets/img/emenetLogoB.webp" alt="EMENET"
+                    class="relative w-[60%] h-[60%] object-contain animate-pulse drop-shadow">
+                } @else {
+                <span class="relative flex flex-col items-center leading-none">
+                    <span class="text-sm sm:text-base font-black tracking-[0.16em] text-white drop-shadow">GIRAR</span>
+                    <span class="text-[10px] text-amber-200 mt-1">❄</span>
+                </span>
+                }
+            </button>
+        </div>
+    </div>
 
-                <!-- Esquinas HUD sutiles -->
-                <span class="hud-corner top-4 left-4 border-t border-l"></span>
-                <span class="hud-corner top-4 right-4 border-t border-r"></span>
-                <span class="hud-corner bottom-4 left-4 border-b border-l"></span>
-                <span class="hud-corner bottom-4 right-4 border-b border-r"></span>
+    <!-- MODAL DEL GANADOR -->
+    @if (ganador(); as premio) {
+    <div class="nv-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 overflow-hidden">
 
-                <!-- Título minimalista superior izquierdo -->
-                <div class="w-full flex items-center justify-between shrink-0 mb-2">
-                    <div class="flex items-center gap-2">
-                        <span class="w-1.5 h-1.5 rounded-full"
-                              [class.bg-emerald-400]="!girando()"
-                              [class.bg-amber-300]="girando()"
-                              [class.animate-pulse]="girando()">
-                        </span>
-                        <span class="text-[10px] font-semibold uppercase tracking-[0.24em] text-slate-400">
-                            {{ girando() ? 'Seleccionando...' : 'Sistema listo' }}
-                        </span>
-                    </div>
+        <!-- Confeti -->
+        <div class="absolute inset-0 pointer-events-none overflow-hidden">
+            @for (c of confeti; track c) {
+            <span class="confetti" [class.c-red]="c % 4 === 0" [class.c-gold]="c % 4 === 1"
+                [class.c-green]="c % 4 === 2" [class.c-white]="c % 4 === 3" [style.left.%]="(c * 37) % 100"
+                [style.animation-delay]="(c % 9) * 0.16 + 's'"
+                [style.animation-duration]="3 + (c % 5) * 0.5 + 's'"></span>
+            }
+        </div>
 
-                    <span class="text-[10px] font-semibold uppercase tracking-[0.22em] text-cyan-300/80 tabular-nums">
-                        {{ opciones().length }} en ruleta
-                    </span>
-                </div>
+        <div class="nv-modal-border relative w-full max-w-md">
+            <div class="nv-modal-card">
 
-                <!-- CONTENEDOR CIRCULAR RESPONSIVE -->
-                <div class="relative flex-1 min-h-0 w-full flex items-center justify-center">
-                    <div class="absolute w-[68%] max-w-[440px] aspect-square rounded-full bg-cyan-400/[0.09] blur-[75px] pointer-events-none"></div>
+                <!-- Bastón de caramelo -->
+                <div class="nv-candy nv-candy-top"></div>
 
-                    <div class="relative w-[min(78vw,46vh,465px)] lg:w-[min(41vw,54vh,485px)] aspect-square flex items-center justify-center">
-
-                        <!-- ARO ORBITAL TECNOLÓGICO -->
-                        <div class="orbital-ring absolute -inset-3.5 sm:-inset-4 rounded-full border border-dashed border-cyan-300/20 pointer-events-none"
-                             [class.orbital-fast]="girando()">
-                        </div>
-
-                        <!-- PUNTERO -->
-                        <div class="wheel-pointer absolute -top-3 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center pointer-events-none"
-                             [class.pointer-tick]="girando()">
-                            <div class="w-3 h-3 rounded-full bg-amber-200 shadow-[0_0_12px_rgba(252,211,77,0.9)] -mb-1 z-10"></div>
-                            <div class="w-0 h-0 border-l-[11px] border-r-[11px] border-l-transparent border-r-transparent border-t-[22px] border-t-amber-300 drop-shadow-[0_4px_12px_rgba(251,191,36,0.6)]"></div>
-                        </div>
-
-                        <!-- BISEL DE LA RUEDA -->
-                        <div class="w-full h-full rounded-full p-[3px] bg-gradient-to-br from-cyan-300/80 via-white/30 to-amber-300/70 shadow-[0_0_45px_rgba(34,211,238,0.18)]">
-                            <div class="w-full h-full rounded-full bg-[#051120] p-1.5">
-                                <canvas
-                                    #wheelCanvas
-                                    class="block w-full h-full rounded-full">
-                                </canvas>
-                            </div>
-                        </div>
-
-                        <!-- BOTÓN CENTRAL -->
-                        <button
-                            type="button"
-                            (click)="girar()"
-                            [disabled]="girando() || opciones().length < 2"
-                            class="center-spin-btn absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-[68px] h-[68px] sm:w-20 sm:h-20 lg:w-[88px] lg:h-[88px] rounded-full border border-cyan-200/60 bg-[radial-gradient(circle_at_30%_30%,#1263b8_0%,#082c54_60%,#041224_100%)] flex items-center justify-center shadow-[0_0_32px_rgba(34,211,238,0.35),inset_0_1px_1px_rgba(255,255,255,0.35)] hover:scale-105 active:scale-95 transition-transform duration-150 disabled:cursor-not-allowed cursor-pointer">
-
-                            @if (girando()) {
-                                <img
-                                    src="assets/img/emenetLogo.webp"
-                                    alt="EMENET"
-                                    class="w-[68%] h-[68%] object-contain animate-pulse">
-                            } @else {
-                                <span class="flex flex-col items-center leading-none">
-                                    <span class="text-[11px] sm:text-xs font-extrabold tracking-[0.18em] text-white">
-                                        GIRAR
-                                    </span>
-                                    <span class="text-[7px] text-cyan-200/90 uppercase tracking-[0.26em] mt-1">
-                                        EMENET
-                                    </span>
-                                </span>
-                            }
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- PANEL GANADOR (GLASS DARK MINIMALISTA) -->
-            <aside class="rounded-3xl border border-white/[0.08] bg-[#07172a]/60 backdrop-blur-xl p-5 sm:p-7 flex flex-col justify-between min-h-0 shadow-[0_20px_50px_rgba(0,0,0,0.3)]">
-
-                <!-- Cabecera del panel -->
-                <div class="shrink-0">
-                    <p class="text-[10px] font-bold uppercase tracking-[0.26em] text-cyan-300/90">
-                        Resultado
-                    </p>
-                    <h2 class="text-2xl sm:text-[26px] font-extrabold tracking-tight text-white mt-1">
-                        Ganador del sorteo
-                    </h2>
-                    <p class="text-xs text-slate-400 mt-1">
-                        Edición especial para el equipo EMENET.
-                    </p>
-                </div>
-
-                <!-- Tarjeta central dinámica -->
-                <div class="flex-1 min-h-0 flex flex-col justify-center my-5">
-                    @if (ganador(); as premio) {
-                        <div class="winner-reveal relative overflow-hidden rounded-2xl border border-amber-300/35 bg-gradient-to-br from-amber-300/[0.12] via-[#0a223d]/90 to-cyan-400/[0.12] p-6 sm:p-8 text-center shadow-[0_0_40px_rgba(251,191,36,0.12)]">
-                            <div class="shimmer-sweep absolute inset-0 pointer-events-none"></div>
-
-                            <span class="relative inline-flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.24em] text-amber-200 bg-amber-300/10 border border-amber-300/25 px-3 py-1 rounded-full">
-                                ✦ Seleccionado ✦
-                            </span>
-
-                            <h3 class="relative text-3xl sm:text-4xl font-black tracking-tight text-white mt-5 break-words leading-tight drop-shadow-[0_2px_12px_rgba(34,211,238,0.25)]">
-                                {{ premio.etiqueta }}
-                            </h3>
-
-                            <div class="relative mt-5 flex items-center justify-center gap-2 opacity-80">
-                                <span class="h-px w-8 bg-gradient-to-r from-transparent to-cyan-300/60"></span>
-                                <span class="text-[9px] uppercase tracking-[0.28em] text-cyan-200 font-semibold">
-                                    Felicidades
-                                </span>
-                                <span class="h-px w-8 bg-gradient-to-l from-transparent to-cyan-300/60"></span>
-                            </div>
-                        </div>
-
-                        <button
-                            type="button"
-                            (click)="quitarGanadorActual()"
-                            class="w-full mt-4 py-3.5 rounded-xl bg-white/[0.08] hover:bg-cyan-400 hover:text-[#04101f] border border-white/[0.12] hover:border-cyan-300 active:scale-[0.99] text-white text-xs font-bold uppercase tracking-[0.18em] transition-all cursor-pointer shrink-0">
-                            Retirar y continuar
-                        </button>
-                    } @else {
-                        <div class="rounded-2xl border border-dashed border-white/[0.12] bg-white/[0.02] p-8 text-center">
-                            <div class="w-12 h-12 mx-auto rounded-2xl border border-cyan-300/20 bg-cyan-400/[0.06] flex items-center justify-center text-xl text-cyan-300 mb-4"
-                                 [class.animate-spin]="girando()"
-                                 style="animation-duration: 3s;">
-                                ❄
-                            </div>
-
-                            <p class="text-sm font-semibold text-white">
-                                {{ girando() ? 'Girando la ruleta...' : 'Esperando el siguiente giro' }}
-                            </p>
-
-                            <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
-                                {{ girando()
-                                    ? 'Calculando al próximo ganador.'
-                                    : 'Presiona el botón central para iniciar.' }}
-                            </p>
-                        </div>
+                <!-- Luces colgando -->
+                <div class="nv-lights-row">
+                    @for (b of [0,1,2,3,4,5,6,7,8,9]; track b) {
+                    <span class="garland-bulb" [class.bulb-red]="b % 3 === 0" [class.bulb-gold]="b % 3 === 1"
+                        [class.bulb-green]="b % 3 === 2" [style.animation-delay]="(b % 5) * 0.2 + 's'"></span>
                     }
                 </div>
 
-                <!-- Métricas mínimas -->
-                <div class="grid grid-cols-2 gap-3 pt-4 border-t border-white/[0.08] shrink-0">
-                    <div class="rounded-xl bg-white/[0.03] border border-white/[0.06] px-3.5 py-2.5">
-                        <p class="text-[9px] uppercase tracking-[0.2em] text-slate-400 font-semibold">
-                            Restantes
-                        </p>
-                        <p class="text-lg font-extrabold text-cyan-300 tabular-nums mt-0.5 leading-none">
-                            {{ opciones().length }}
-                        </p>
-                    </div>
-
-                    <div class="rounded-xl bg-white/[0.03] border border-white/[0.06] px-3.5 py-2.5">
-                        <p class="text-[9px] uppercase tracking-[0.2em] text-slate-400 font-semibold">
-                            Estado
-                        </p>
-                        <p class="text-xs font-bold mt-1.5 leading-none flex items-center gap-1.5"
-                           [class.text-emerald-300]="!girando()"
-                           [class.text-amber-300]="girando()">
-                            <span class="w-1.5 h-1.5 rounded-full"
-                                  [class.bg-emerald-400]="!girando()"
-                                  [class.bg-amber-300]="girando()">
-                            </span>
-                            {{ girando() ? 'Activo' : 'Listo' }}
-                        </p>
-                    </div>
+                <div class="nv-gift mt-6">
+                    @if (esOscuro()) {
+                    <img src="../../../assets/img/emenetLogoB.webp" alt="" style="width: 100; height: auto;">
+                    }@else {
+                    <img src="../../../assets/img/emenetLogo.webp" alt="" style="width: 100; height: auto;">
+                    }
                 </div>
-            </aside>
-        </section>
-    </main>
+                <span class="nv-chip mt-3">¡Tenemos ganador!</span>
+                <h3 class="nv-winner-name mt-6 break-words"> {{ premio.etiqueta }} </h3>
+                <div class="nv-divider mt-6"> <span></span><b>❄</b><span></span></div>
+                <p class="nv-soft mt-4 text-sm">¡Felices fiestas desde emenet! </p>
+                <!--<p class="nv-soft mt-1 text-xs"> Al eliminarlo quedarán {{ opciones().length - 1 }} en la ruleta. </p>-->
+                <button type="button" class="nv-btn-primary" (click)="quitarGanadorActual()"> Eliminar ganador </button>
+            </div>
+        </div>
+    </div>
+    }
+
+    <!-- MODAL EDITOR DE PARTICIPANTES -->
+    @if (mostrarEditor()) {
+    <div class="nv-backdrop fixed inset-0 z-[60] flex items-center justify-center p-4">
+        <div class="nv-panel nv-pop-in w-full max-w-xl max-h-[88dvh] flex flex-col rounded-3xl overflow-hidden">
+
+            <div class="px-6 py-5 flex items-start justify-between gap-4 shrink-0"
+                style="border-bottom: 1px solid var(--glass-border)">
+                <div>
+                    <p class="text-[10px] uppercase tracking-[0.26em] font-bold" style="color: var(--accent)">
+                        Configuración</p>
+                    <h2 class="text-xl font-bold tracking-tight mt-1">Lista de participantes</h2>
+                </div>
+                <button type="button" class="nv-btn !w-8 !h-8 !min-w-0 !p-0 text-xs" (click)="mostrarEditor.set(false)"
+                    aria-label="Cerrar">✕</button>
+            </div>
+
+            <div class="p-6 overflow-y-auto flex-1">
+                <div class="flex items-center justify-between mb-2.5">
+                    <label for="listaParticipantes" class="text-xs font-medium nv-soft">
+                        Un nombre por línea o separados por comas
+                    </label>
+                    <span class="text-xs font-bold tabular-nums" style="color: var(--accent)">{{ opciones().length }}
+                        activos</span>
+                </div>
+
+                <textarea id="listaParticipantes" rows="9"
+                    class="nv-input w-full resize-y min-h-[180px] rounded-2xl p-4 text-sm font-mono leading-relaxed outline-none"
+                    [value]="textoNombres()" (input)="aplicarListaDesdeTexto($any($event.target).value)"
+                    placeholder="Ana Pérez&#10;Carlos Mendoza&#10;Lucía Ramírez..."></textarea>
+
+                <button type="button" class="nv-btn-gold" (click)="mostrarEditor.set(false)">
+                    Aplicar lista
+                </button>
+            </div>
+        </div>
+    </div>
+    }
 </div>
