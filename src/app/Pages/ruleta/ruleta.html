@@ -34,16 +34,12 @@
             <span class="nv-sway text-7xl lg:text-8xl">
                 <svg class="nv-sway w-[4.5rem] h-[4.5rem] lg:w-24 lg:h-24 shrink-0 drop-shadow-md" viewBox="0 0 64 64"
                     fill="none" xmlns="http://w3.org" aria-label="Árbol de Navidad">
-                    <!-- Tronco -->
                     <rect x="27" y="50" width="10" height="10" rx="1.5" fill="#78350F" />
-                    <!-- Capas del árbol -->
                     <path d="M32 10L12 34H22L10 46H20L8 54H56L44 46H54L42 34H52L32 10Z" fill="#15803D" />
                     <path d="M32 10L15 32H49L32 10Z" fill="#16A34A" />
-                    <!-- Estrella -->
                     <path
                         d="M32 3L34.2 8.2L39.8 8.7L35.5 12.4L36.8 17.9L32 15L27.2 17.9L28.5 12.4L24.2 8.7L29.8 8.2L32 3Z"
                         fill="#FACC15" />
-                    <!-- Esferas -->
                     <circle cx="26" cy="26" r="2.2" fill="#EF4444" />
                     <circle cx="37" cy="29" r="2.2" fill="#3B82F6" />
                     <circle cx="22" cy="40" r="2.5" fill="#FACC15" />
@@ -55,14 +51,10 @@
             <span class="text-4xl lg:text-5xl -ml-2">
                 <svg class="w-9 h-9 lg:w-12 lg:h-12 -ml-2 shrink-0 drop-shadow-md" viewBox="0 0 64 64" fill="none"
                     xmlns="http://w3.org" aria-label="Regalo">
-                    <!-- Caja -->
                     <rect x="12" y="26" width="40" height="32" rx="3" fill="#DC2626" />
-                    <!-- Tapa -->
                     <rect x="9" y="19" width="46" height="9" rx="2.5" fill="#EF4444" />
-                    <!-- Listón vertical y horizontal -->
                     <rect x="28" y="19" width="8" height="39" fill="#FACC15" />
                     <rect x="12" y="38" width="40" height="7" fill="#FACC15" />
-                    <!-- Moño -->
                     <path d="M32 19C32 19 21 19 19 13C17 7 25 6 30 13L32 19Z" fill="#EAB308" />
                     <path d="M32 19C32 19 43 19 45 13C47 7 39 6 34 13L32 19Z" fill="#FACC15" />
                 </svg>
@@ -84,14 +76,10 @@
             <span class="text-4xl lg:text-5xl -mr-2">
                 <svg class="w-9 h-9 lg:w-12 lg:h-12 -ml-2 shrink-0 drop-shadow-md" viewBox="0 0 64 64" fill="none"
                     xmlns="http://w3.org" aria-label="Regalo">
-                    <!-- Caja -->
                     <rect x="12" y="26" width="40" height="32" rx="3" fill="#DC2626" />
-                    <!-- Tapa -->
                     <rect x="9" y="19" width="46" height="9" rx="2.5" fill="#EF4444" />
-                    <!-- Listón vertical y horizontal -->
                     <rect x="28" y="19" width="8" height="39" fill="#FACC15" />
                     <rect x="12" y="38" width="40" height="7" fill="#FACC15" />
-                    <!-- Moño -->
                     <path d="M32 19C32 19 21 19 19 13C17 7 25 6 30 13L32 19Z" fill="#EAB308" />
                     <path d="M32 19C32 19 43 19 45 13C47 7 39 6 34 13L32 19Z" fill="#FACC15" />
                 </svg>
@@ -100,25 +88,19 @@
                 <svg class="nv-sway w-[4.5rem] h-[4.5rem] lg:w-24 lg:h-24 shrink-0 drop-shadow-md"
                     style="animation-delay: -2s" viewBox="0 0 64 64" fill="none" xmlns="http://w3.org"
                     aria-label="Muñeco de nieve">
-                    <!-- Brazos de rama -->
                     <path d="M18 35L8 27M11 30L8 34M13 31L13 26" stroke="#78350F" stroke-width="2.5"
                         stroke-linecap="round" />
                     <path d="M46 35L56 27M53 30L56 34M51 31L51 26" stroke="#78350F" stroke-width="2.5"
                         stroke-linecap="round" />
-                    <!-- Cuerpo inferior y medio -->
                     <circle cx="32" cy="48" r="13" fill="#F8FAFC" />
                     <circle cx="32" cy="33" r="10" fill="#F8FAFC" />
-                    <!-- Cabeza -->
                     <circle cx="32" cy="20" r="8" fill="#FFFFFF" />
-                    <!-- Bufanda -->
                     <path d="M24 26.5C27 28.5 37 28.5 40 26.5" stroke="#DC2626" stroke-width="4"
                         stroke-linecap="round" />
                     <path d="M36 27.5L38 37" stroke="#DC2626" stroke-width="3.5" stroke-linecap="round" />
-                    <!-- Sombrero -->
                     <rect x="21" y="12" width="22" height="2.5" rx="1.2" fill="#1E293B" />
                     <rect x="25" y="4" width="14" height="8" rx="1.5" fill="#1E293B" />
                     <rect x="25" y="10" width="14" height="2" fill="#DC2626" />
-                    <!-- Ojos, nariz y botones -->
                     <circle cx="29.5" cy="18.5" r="1.2" fill="#0F172A" />
                     <circle cx="34.5" cy="18.5" r="1.2" fill="#0F172A" />
                     <path d="M32 20.5L38 22L32 23Z" fill="#F97316" />
@@ -188,10 +170,8 @@
     <!-- RULETA -->
     <div class="relative z-10 w-[min(80vw,74dvh,700px)] aspect-square" [class.nv-float]="!girando()">
 
-        <!-- Halo de color -->
         <div class="nv-halo" [class.fast]="girando()"></div>
 
-        <!-- Destellos orbitando -->
         <div class="nv-orbit absolute -inset-[10%] pointer-events-none" [class.fast]="girando()">
             @for (s of [0,1,2,3,4,5,6,7]; track s) {
             <div class="absolute inset-0" [style.transform]="'rotate(' + (s * 45) + 'deg)'">
@@ -227,17 +207,12 @@
             class="absolute left-[10%] bottom-[10%] -translate-x-1/2 translate-y-1/2 z-20 pointer-events-none drop-shadow-lg">
             <svg class="nv-bell w-[1.875rem] h-[1.875rem] sm:w-9 sm:h-9" viewBox="0 0 64 64" fill="none"
                 xmlns="http://w3.org" aria-hidden="true">
-                <!-- Argolla superior -->
                 <circle cx="32" cy="10" r="4" stroke="#D97706" stroke-width="3.5" />
-                <!-- Badajo -->
                 <circle cx="32" cy="52" r="5.5" fill="#B45309" />
-                <!-- Cuerpo de la campana -->
                 <path
                     d="M32 13C21 13 15 21 15 33C15 41 10 45 8 47C7 48 8 50 10 50H54C56 50 57 48 56 47C54 45 49 41 49 33C49 21 43 13 32 13Z"
                     fill="#FACC15" />
-                <!-- Reflejo dorado -->
                 <path d="M23 19C19.5 23 18.5 28 18.5 34" stroke="#FEF08A" stroke-width="3" stroke-linecap="round" />
-                <!-- Borde inferior -->
                 <path d="M10 47H54" stroke="#EAB308" stroke-width="2.5" stroke-linecap="round" />
             </svg>
         </div>
@@ -246,17 +221,12 @@
             class="absolute right-[10%] bottom-[10%] translate-x-1/2 translate-y-1/2 z-20 pointer-events-none drop-shadow-lg">
             <svg class="nv-bell w-[1.875rem] h-[1.875rem] sm:w-9 sm:h-9" style="animation-delay: -1.2s"
                 viewBox="0 0 64 64" fill="none" xmlns="http://w3.org" aria-hidden="true">
-                <!-- Argolla superior -->
                 <circle cx="32" cy="10" r="4" stroke="#D97706" stroke-width="3.5" />
-                <!-- Badajo -->
                 <circle cx="32" cy="52" r="5.5" fill="#B45309" />
-                <!-- Cuerpo de la campana -->
                 <path
                     d="M32 13C21 13 15 21 15 33C15 41 10 45 8 47C7 48 8 50 10 50H54C56 50 57 48 56 47C54 45 49 41 49 33C49 21 43 13 32 13Z"
                     fill="#FACC15" />
-                <!-- Reflejo dorado -->
                 <path d="M23 19C19.5 23 18.5 28 18.5 34" stroke="#FEF08A" stroke-width="3" stroke-linecap="round" />
-                <!-- Borde inferior -->
                 <path d="M10 47H54" stroke="#EAB308" stroke-width="2.5" stroke-linecap="round" />
             </svg>
         </div>
@@ -265,14 +235,10 @@
             class="absolute left-1/2 -bottom-5 -translate-x-1/2 z-20 pointer-events-none text-3xl sm:text-4xl drop-shadow-lg">
             <svg class="w-9 h-9 lg:w-12 lg:h-12 -ml-2 shrink-0 drop-shadow-md" viewBox="0 0 64 64" fill="none"
                 xmlns="http://w3.org" aria-label="Regalo">
-                <!-- Caja -->
                 <rect x="12" y="26" width="40" height="32" rx="3" fill="#DC2626" />
-                <!-- Tapa -->
                 <rect x="9" y="19" width="46" height="9" rx="2.5" fill="#EF4444" />
-                <!-- Listón vertical y horizontal -->
                 <rect x="28" y="19" width="8" height="39" fill="#FACC15" />
                 <rect x="12" y="38" width="40" height="7" fill="#FACC15" />
-                <!-- Moño -->
                 <path d="M32 19C32 19 21 19 19 13C17 7 25 6 30 13L32 19Z" fill="#EAB308" />
                 <path d="M32 19C32 19 43 19 45 13C47 7 39 6 34 13L32 19Z" fill="#FACC15" />
             </svg>
@@ -359,9 +325,21 @@
                 <div class="nv-divider mt-4"><span></span><b>❄</b><span></span></div>
                 <p class="nv-soft mt-3 text-xs sm:text-sm">¡Felices fiestas les desea el equipo de emenet!</p>
 
-                <button type="button" class="nv-btn-primary mt-5" (click)="quitarGanadorActual()">
-                    Eliminar ganador
+                <button type="button" class="nv-btn-primary mt-5 inline-flex items-center justify-center gap-2.5"
+                    (click)="quitarGanadorActual()">
+                    <!-- Regalo SVG -->
+                    <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="20 12 20 22 4 22 4 12" />
+                        <rect x="2" y="7" width="20" height="5" />
+                        <line x1="12" y1="22" x2="12" y2="7" />
+                        <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" />
+                        <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
+                    </svg>
+                    <span>¡Girar de nuevo!</span>
                 </button>
+
+
             </div>
         </div>
     </div>
