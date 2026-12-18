@@ -1,16 +1,5 @@
-import {
-  Component,
-  ElementRef,
-  ViewChild,
-  AfterViewInit,
-  OnDestroy,
-  signal,
-  computed,
-  effect,
-  inject,
-} from '@angular/core';
+import { Component, ElementRef, ViewChild, AfterViewInit, OnDestroy, signal, computed, effect, inject } from '@angular/core';
 import { PixelSnow } from '../pixel-snow/pixel-snow';
-// Ajusta la ruta según dónde guardes el servicio
 import { NavidadAudioService } from '../Services/navidad-audio.service';
 export interface OpcionNavidad {
   etiqueta: string;
@@ -63,18 +52,6 @@ marlem`);
   ganador = signal<OpcionNavidad | null>(null);
   sonidoActivo = signal(true);
 
-  // Imágenes laterales (arriba del árbol y del muñeco).
-  // Deja url vacía para ver el recuadro de ejemplo, o pon null para ocultar el espacio.
-  imagenIzquierda = signal<ImagenLateral | null>({
-    url: 'assets/img/lateral-izquierda.webp',
-    alt: 'Imagen izquierda',
-  });
-
-  imagenDerecha = signal<ImagenLateral | null>({
-    url: 'assets/img/lateral-derecha.webp',
-    alt: 'Imagen derecha',
-  });
-
   // Tema claro / oscuro (se recuerda en localStorage)
   tema = signal<Tema>(this.temaGuardado());
   esOscuro = computed(() => this.tema() === 'oscuro');
@@ -114,17 +91,13 @@ marlem`);
     this.aplicarListaDesdeTexto(this.textoNombres());
   }
 
-  // --------------------------------------------------
-  // TEMA
-  // --------------------------------------------------
-
   alternarTema(): void {
     const nuevo: Tema = this.esOscuro() ? 'claro' : 'oscuro';
     this.tema.set(nuevo);
 
     try {
       localStorage.setItem('ruleta-tema', nuevo);
-    } catch { /* sin almacenamiento disponible */ }
+    } catch {  }
   }
 
   private temaGuardado(): Tema {
@@ -134,10 +107,6 @@ marlem`);
       return 'oscuro';
     }
   }
-
-  // --------------------------------------------------
-  // CICLO DE VIDA
-  // --------------------------------------------------
 
   ngAfterViewInit(): void {
     this.dibujarRuleta();
@@ -149,15 +118,9 @@ marlem`);
     }
   }
 
-  // --------------------------------------------------
-  // PARTICIPANTES
-  // --------------------------------------------------
-
   aplicarListaDesdeTexto(raw: string): void {
     if (this.girando()) return;
-
     this.textoNombres.set(raw);
-
     const nombres = raw
       .split(/[\n,]+/)
       .map(nombre => nombre.trim())
@@ -174,20 +137,16 @@ marlem`);
       .filter(nombre => nombre.length > 0)
       .map((nombre, i, arr) => {
         let color = this.PALETA[i % this.PALETA.length];
-
         // Evita que el último y el primer sector tengan el mismo color
         if (i === arr.length - 1 && arr.length > 1 && i % this.PALETA.length === 0) {
           color = this.PALETA[1];
         }
-
         return { etiqueta: nombre, color };
       });
 
     this.opciones.set(lista);
-
     this.anguloActual = 0;
     this.indiceGanador = -1;
-
     this.ganador.set(null);
 
     if (this.canvasRef) {
@@ -197,11 +156,8 @@ marlem`);
 
   quitarGanadorActual(): void {
     if (this.girando() || this.indiceGanador < 0) return;
-
     const restantes = [...this.opciones()];
-
     restantes.splice(this.indiceGanador, 1);
-
     this.textoNombres.set(
       restantes.map(opcion => opcion.etiqueta).join('\n')
     );
@@ -211,57 +167,40 @@ marlem`);
     );
   }
 
-  // --------------------------------------------------
-  // DIBUJAR RULETA
-  // --------------------------------------------------
-
   private dibujarRuleta(): void {
     const canvas = this.canvasRef.nativeElement;
     const ctx = canvas.getContext('2d');
-
     if (!ctx) return;
-
     const oscuro = this.esOscuro();
     const items = this.opciones();
     const total = items.length;
     const size = this.TAMANO;
     const k = size / 620; // factor de escala para mantener proporciones
-
     const dpr = window.devicePixelRatio || 1;
-
-    // Solo redimensiona si cambió (evita trabajo extra en cada frame)
     if (canvas.width !== Math.round(size * dpr)) {
       canvas.width = Math.round(size * dpr);
       canvas.height = Math.round(size * dpr);
     }
-
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, size, size);
-
     const centro = size / 2;
     const radioExterior = centro - 6 * k;
     const radioInterior = 70 * k;
     const banda = 16 * k;
-
     if (total === 0) {
       ctx.beginPath();
       ctx.arc(centro, centro, radioExterior, 0, Math.PI * 2);
       ctx.fillStyle = oscuro ? '#172337' : '#e2e8f0';
       ctx.fill();
-
       ctx.fillStyle = '#64748b';
       ctx.font = `bold ${22 * k}px sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText('SIN PARTICIPANTES', centro, centro);
-
       return;
     }
-
     const arco = (Math.PI * 2) / total;
-
     ctx.save();
-
     ctx.translate(centro, centro);
     ctx.rotate(this.anguloActual * Math.PI / 180);
 
@@ -270,7 +209,6 @@ marlem`);
 
       const inicio = i * arco - Math.PI / 2;
       const fin = inicio + arco;
-
       ctx.beginPath();
       ctx.moveTo(0, 0);
       ctx.arc(0, 0, radioExterior, inicio, fin);
@@ -303,17 +241,10 @@ marlem`);
       ctx.textAlign = 'center';
       ctx.font = `${Math.round(17 * k)}px Arial`;
       ctx.fillStyle = claro ? 'rgba(58,36,0,0.75)' : 'rgba(255,255,255,0.8)';
-      ctx.fillText(
-        this.SIMBOLOS[i % this.SIMBOLOS.length],
-        radioExterior - banda - 14 * k,
-        0
-      );
+      ctx.fillText( this.SIMBOLOS[i % this.SIMBOLOS.length], radioExterior - banda - 14 * k, 0);
 
       // Nombre
-      const fontSize = Math.max(
-        10 * k,
-        Math.min(24 * k, Math.floor(arco * radioExterior * 0.4))
-      );
+      const fontSize = Math.max( 10 * k, Math.min(24 * k, Math.floor(arco * radioExterior * 0.4)) );
 
       ctx.textAlign = 'right';
       ctx.font = `bold ${fontSize}px Arial`;
@@ -327,12 +258,7 @@ marlem`);
       const xFin = radioExterior - banda - 34 * k;
       const maxAncho = xFin - (radioInterior + 14 * k);
 
-      ctx.fillText(
-        this.ajustarTexto(ctx, item.etiqueta.toUpperCase(), maxAncho),
-        xFin,
-        0
-      );
-
+      ctx.fillText( this.ajustarTexto(ctx, item.etiqueta.toUpperCase(), maxAncho), xFin, 0 );
       ctx.restore();
     });
 
@@ -404,9 +330,7 @@ marlem`);
     const r = (n >> 16) & 255;
     const g = (n >> 8) & 255;
     const b = n & 255;
-
     const m = (c: number) => Math.round(c + (tono - c) * factor);
-
     return `rgb(${m(r)}, ${m(g)}, ${m(b)})`;
   }
 
@@ -416,7 +340,6 @@ marlem`);
     const r = (n >> 16) & 255;
     const g = (n >> 8) & 255;
     const b = n & 255;
-
     return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.6;
   }
 
@@ -425,11 +348,9 @@ marlem`);
     texto: string,
     maxAncho: number
   ): string {
-
     if (ctx.measureText(texto).width <= maxAncho) {
       return texto;
     }
-
     let resultado = texto;
 
     while (
@@ -441,75 +362,38 @@ marlem`);
 
     return resultado + '…';
   }
-
-  // --------------------------------------------------
-  // GIRAR RULETA
-  // --------------------------------------------------
-
+ 
   girar(): void {
 
     if (this.girando()) return;
-
     const items = this.opciones();
     const total = items.length;
-
     if (total < 2) return;
-
     // Se llama dentro del click, así el navegador permite el audio
     this.audio.inicioGiro();
-
     const pasoGrados = 360 / total;
-
     const indice = Math.floor(Math.random() * total);
-
     const centroSegmento = indice * pasoGrados + pasoGrados / 2;
-
     const vueltasExtra = 360 * 8;
-
-    const anguloBase =
-      ((this.anguloActual % 360) + 360) % 360;
-
-    const delta =
-      (360 - centroSegmento - anguloBase + 360) % 360;
-
+    const anguloBase = ((this.anguloActual % 360) + 360) % 360;
+    const delta = (360 - centroSegmento - anguloBase + 360) % 360;
     const inicio = this.anguloActual;
-
     const destino = inicio + vueltasExtra + delta;
-
     const duracion = 6500;
-
     const tiempoInicio = performance.now();
-
     this.ganador.set(null);
     this.indiceGanador = -1;
-
     this.girando.set(true);
-
     this.ultimoIndiceTick = -1;
-
     const animar = (ahora: number): void => {
-
-      const progreso = Math.min(
-        (ahora - tiempoInicio) / duracion,
-        1
-      );
-
+      const progreso = Math.min( (ahora - tiempoInicio) / duracion,1 );
       // Desaceleración progresiva
       const ease = 1 - Math.pow(1 - progreso, 4);
-
-      this.anguloActual =
-        inicio + (destino - inicio) * ease;
-
+      this.anguloActual = inicio + (destino - inicio) * ease;
       // Detectar cambio de sector bajo el puntero
-      const anguloNormalizado =
-        ((360 - (this.anguloActual % 360)) + 360) % 360;
-
-      const indiceActual =
-        Math.floor(anguloNormalizado / pasoGrados);
-
-      if (indiceActual !== this.ultimoIndiceTick) {
-        this.ultimoIndiceTick = indiceActual;
-
+      const anguloNormalizado = ((360 - (this.anguloActual % 360)) + 360) % 360;
+      const indiceActual = Math.floor(anguloNormalizado / pasoGrados);
+      if (indiceActual !== this.ultimoIndiceTick) { this.ultimoIndiceTick = indiceActual;
         // Limita a un tick cada 45 ms para que no suene a ruido al inicio
         if (ahora - this.ultimoTickMs > 45) {
           this.ultimoTickMs = ahora;
@@ -518,27 +402,17 @@ marlem`);
       }
 
       this.dibujarRuleta();
-
       if (progreso < 1) {
-
         this.animacionId = requestAnimationFrame(animar);
-
       } else {
-
         this.animacionId = null;
-
         this.anguloActual = destino;
-
         this.girando.set(false);
-
         this.indiceGanador = indice;
-
         this.ganador.set(items[indice]);
-
         this.audio.ganador();
       }
     };
-
     this.animacionId = requestAnimationFrame(animar);
   }
 }

@@ -1,11 +1,6 @@
-/* =========================================================
-   RULETA NAVIDEÑA — reemplaza TODO el contenido de ruleta.css
-   Temas por variables CSS: data-tema="oscuro" | "claro"
-   ========================================================= */
 
 :host { display: block; }
 
-/* ---------- Tokens de tema ---------- */
 .ruleta-shell {
     --orb-a: rgba(239, 68, 68, 0.10);
     --orb-b: rgba(52, 211, 153, 0.09);
@@ -46,14 +41,12 @@
     --name-grad: linear-gradient(90deg, #b91c1c, #b45309, #15803d, #0b4e94, #b91c1c);
 }
 
-/* ---------- Fondo ---------- */
 .nv-bg { transition: opacity 0.6s ease; }
 .nv-bg-dark  { background: radial-gradient(ellipse at 50% 20%, #0d3558 0%, #061426 50%, #020812 100%); opacity: 1; }
 .nv-bg-light { background: radial-gradient(ellipse at 50% 15%, #ffffff 0%, #e6f1fb 45%, #cde2f4 100%); opacity: 0; }
 .ruleta-shell[data-tema='claro'] .nv-bg-light { opacity: 1; }
 .nv-orb { transition: background 0.6s; }
 
-/* ---------- Botones flotantes ---------- */
 .nv-btn {
     display: flex; align-items: center; justify-content: center; gap: 0.5rem;
     height: 2.5rem; min-width: 2.5rem; padding: 0 0.85rem;
@@ -72,7 +65,6 @@
 .nv-count { font-weight: 800; color: var(--accent); }
 .nv-soft { color: var(--text-soft); }
 
-/* ---------- Animaciones base ---------- */
 @keyframes nv-spin   { to { transform: rotate(360deg); } }
 @keyframes nv-float  { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 @keyframes nv-twinkle { 0%, 100% { opacity: 0.25; transform: scale(0.7); } 50% { opacity: 1; transform: scale(1.25); } }
@@ -97,7 +89,6 @@
 .nv-bell { display: inline-block; transform-origin: 50% 0; animation: nv-bell 2.4s ease-in-out infinite; }
 .nv-backdrop { background: var(--backdrop); backdrop-filter: blur(10px); animation: nv-fade 0.3s ease both; }
 
-/* ---------- Decoración lateral ---------- */
 .nv-side {
     position: absolute;
     bottom: 3%;
@@ -111,7 +102,6 @@
 }
 .nv-side-row { display: flex; align-items: flex-end; }
 
-/* Logo flotante sin marco */
 .nv-side-img {
     width: 150%;
     aspect-ratio: 3 / 4;
@@ -146,7 +136,6 @@
 .nv-side-empty span { font-size: 2rem; }
 .nv-side-empty small { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; }
 
-/* ---------- Halo y destellos ---------- */
 .nv-halo {
     position: absolute; inset: -9%;
     border-radius: 50%;
@@ -170,7 +159,6 @@
 }
 .ruleta-shell[data-tema='claro'] .nv-spark { color: #f59e0b; }
 
-/* ---------- Corona navideña ---------- */
 .nv-wreath {
     --w: 26px;
     position: absolute; inset: -22px;
@@ -188,7 +176,6 @@
     background: repeating-conic-gradient(from 2.5deg, transparent 0 3deg, rgba(190, 242, 100, 0.2) 3deg 4deg, transparent 4deg 9deg);
 }
 
-/* ---------- Bisel ---------- */
 .nv-bezel {
     padding: 4px;
     background: linear-gradient(135deg, #fde68a, #f59e0b 35%, #fff7d6 55%, #b45309);
@@ -196,7 +183,6 @@
 }
 .nv-bezel-inner { background: var(--bezel-inner); transition: background 0.4s; }
 
-/* ---------- Luces ---------- */
 .garland-bulb {
     display: inline-block;
     width: 10px; height: 10px;
@@ -213,7 +199,6 @@
     50%      { opacity: 1;   box-shadow: 0 0 14px 3px var(--glow); }
 }
 
-/* ---------- Puntero ---------- */
 .nv-pin-wrap { transform-origin: 50% 0; }
 .nv-pin-tick { animation: nv-tick 0.18s ease-in-out infinite; }
 .nv-pin {
@@ -226,7 +211,6 @@
 }
 .nv-pin > span { transform: rotate(-45deg); color: #991b1b; font-size: 1rem; line-height: 1; }
 
-/* ---------- Botón central: bola navideña ---------- */
 .nv-ornament {
     border: 2px solid rgba(253, 230, 138, 0.75);
     background: radial-gradient(circle at 30% 28%, #ff8a8a 0, #e11d2e 35%, #8f0f1c 75%, #4a0610 100%);
@@ -270,7 +254,6 @@
     pointer-events: none;
 }
 
-/* ---------- Modal del ganador ---------- */
 .nv-modal-border {
     padding: 2px;
     border-radius: 30px;
@@ -364,7 +347,6 @@
     animation: nv-sweep 3s ease-in-out infinite;
 }
 
-/* ---------- Editor de participantes ---------- */
 .nv-panel {
     background: var(--panel);
     color: var(--text);
@@ -393,7 +375,6 @@
 .nv-btn-gold:hover { filter: brightness(1.08); }
 .nv-btn-gold:active { transform: scale(0.98); }
 
-/* ---------- Confeti ---------- */
 .confetti {
     position: absolute; top: -16px;
     width: 8px; height: 14px;
