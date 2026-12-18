@@ -24,7 +24,11 @@
     <!-- DECORACIÓN LATERAL -->
     <div class="nv-side left-[3%] hidden lg:flex">
         <div class="nv-side-img" style="animation-delay: -3s">
+           @if (!esOscuro()) {
             <img src="../../../assets/img/emenetLogo.webp" alt="">
+            }@else {
+            <img src="../../../assets/img/emenetLogoB.webp" alt="">
+            }
         </div>
         <div class="nv-side-row">
             <span class="nv-sway text-7xl lg:text-8xl">
@@ -67,11 +71,15 @@
     </div>
 
     <div class="nv-side right-[3%] hidden lg:flex">
-    
+
         <div class="nv-side-img" style="animation-delay: -3s">
+            @if (!esOscuro()) {
             <img src="../../../assets/img/emenetLogo.webp" alt="">
+            }@else {
+            <img src="../../../assets/img/emenetLogoB.webp" alt="">
+            }
         </div>
-        
+
         <div class="nv-side-row">
             <span class="text-4xl lg:text-5xl -mr-2">
                 <svg class="w-9 h-9 lg:w-12 lg:h-12 -ml-2 shrink-0 drop-shadow-md" viewBox="0 0 64 64" fill="none"

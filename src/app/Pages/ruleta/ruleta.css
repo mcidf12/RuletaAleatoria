@@ -314,7 +314,7 @@
     font-weight: 900;
     line-height: 1.05;
     letter-spacing: -0.02em;
-    text-transform: capitalize;
+    text-transform: uppercase;
     background: var(--name-grad);
     background-size: 250% 100%;
     -webkit-background-clip: text;
