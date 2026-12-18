@@ -1,0 +1,83 @@
+/* Rejilla tecnológica sutil */
+.tech-grid {
+    background-image:
+        linear-gradient(to right, rgba(125, 211, 252, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(125, 211, 252, 0.08) 1px, transparent 1px);
+    background-size: 36px 36px;
+    mask-image: radial-gradient(circle at 50% 45%, black 35%, transparent 85%);
+}
+
+/* Micro-vibración del puntero mientras gira */
+.wheel-pointer.pointer-tick {
+    transform-origin: top center;
+    animation: pointer-wobble 0.16s ease-in-out infinite alternate;
+}
+
+@keyframes pointer-wobble {
+    0% {
+        transform: translateX(-50%) rotate(-7deg);
+    }
+    100% {
+        transform: translateX(-50%) rotate(7deg);
+    }
+}
+
+/* Halo sutil alrededor del botón central cuando está listo */
+.center-spin-btn:not(:disabled)::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 9999px;
+    border: 1.5px solid rgba(103, 232, 249, 0.45);
+    animation: ring-pulse 2.2s ease-out infinite;
+    pointer-events: none;
+}
+
+@keyframes ring-pulse {
+    0% {
+        transform: scale(0.96);
+        opacity: 0.75;
+    }
+    100% {
+        transform: scale(1.18);
+        opacity: 0;
+    }
+}
+
+/* Entrada con rebote suave al mostrar el ganador */
+.winner-card,
+.modal-pop {
+    animation: card-pop 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes card-pop {
+    0% {
+        opacity: 0;
+        transform: translateY(10px) scale(0.96);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Barrido de luz en la tarjeta del ganador */
+.shimmer-sweep {
+    background: linear-gradient(
+        115deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.55) 50%,
+        transparent 80%
+    );
+    transform: translateX(-120%);
+    animation: sweep 2.4s ease-in-out 0.15s forwards;
+}
+
+@keyframes sweep {
+    0% {
+        transform: translateX(-120%);
+    }
+    100% {
+        transform: translateX(120%);
+    }
+}
