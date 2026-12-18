@@ -30,20 +30,15 @@ export class Ruleta implements AfterViewInit, OnDestroy {
   // Participantes
   opciones = signal<OpcionNavidad[]>([]);
 
-  textoNombres = signal<string>(`marcos
-max
-cesar
-ruen
-rigo
-diego
-lui
-emmaneuel
-juan
-alfredo
-lalo
-edna
-ivonne
-marlem`);
+  textoNombres = signal<string>(`• Maximiliano Alejandro Bustamante Castellanos
+María Fernanda Guadalupe Hernández Villalobos
+Francisco Javier de Jesús Domínguez Montemayor
+Valentina Montserrat Rodríguez Santillana
+José Antonio Sebastián Gutiérrez Altamirano
+Sofía Alejandra Estefanía Mendoza Valenzuela
+Carlos Eduardo Patricio Velázquez Covarrubias
+Gabriela Constanza del Carmen Ramírez Arredondo
+Juan Pablo Ignacio Figueroa Echeverría`);
 
   mostrarEditor = signal(false);
 
