@@ -1,6 +1,80 @@
+<!-- =========================================================
+     ICONOS REUTILIZABLES
+     Uso: <ng-container *ngTemplateOutlet="icoRegalo; context: { $implicit: 'w-12 h-12' }">
+     ========================================================= -->
+
+<ng-template #icoRegalo let-clase>
+    <svg [class]="clase" class="shrink-0 drop-shadow-md" viewBox="0 0 64 64" fill="none"
+        xmlns="http://www.w3.org/2000/svg" aria-label="Regalo">
+        <rect x="12" y="26" width="40" height="32" rx="3" fill="#DC2626" />
+        <rect x="9" y="19" width="46" height="9" rx="2.5" fill="#EF4444" />
+        <rect x="28" y="19" width="8" height="39" fill="#FACC15" />
+        <rect x="12" y="38" width="40" height="7" fill="#FACC15" />
+        <path d="M32 19C32 19 21 19 19 13C17 7 25 6 30 13L32 19Z" fill="#EAB308" />
+        <path d="M32 19C32 19 43 19 45 13C47 7 39 6 34 13L32 19Z" fill="#FACC15" />
+    </svg>
+</ng-template>
+
+<ng-template #icoArbol let-clase>
+    <svg [class]="clase" class="shrink-0 drop-shadow-md" viewBox="0 0 64 64" fill="none"
+        xmlns="http://www.w3.org/2000/svg" aria-label="Árbol de Navidad">
+        <rect x="27" y="50" width="10" height="10" rx="1.5" fill="#78350F" />
+        <path d="M32 10L12 34H22L10 46H20L8 54H56L44 46H54L42 34H52L32 10Z" fill="#15803D" />
+        <path d="M32 10L15 32H49L32 10Z" fill="#16A34A" />
+        <path d="M32 3L34.2 8.2L39.8 8.7L35.5 12.4L36.8 17.9L32 15L27.2 17.9L28.5 12.4L24.2 8.7L29.8 8.2L32 3Z"
+            fill="#FACC15" />
+        <circle cx="26" cy="26" r="2.2" fill="#EF4444" />
+        <circle cx="37" cy="29" r="2.2" fill="#3B82F6" />
+        <circle cx="22" cy="40" r="2.5" fill="#FACC15" />
+        <circle cx="34" cy="41" r="2.5" fill="#EF4444" />
+        <circle cx="43" cy="49" r="2.5" fill="#A855F7" />
+        <circle cx="19" cy="50" r="2.5" fill="#38BDF8" />
+    </svg>
+</ng-template>
+
+<ng-template #icoMunieco let-clase>
+    <svg [class]="clase" class="shrink-0 drop-shadow-md" viewBox="0 0 64 64" fill="none"
+        xmlns="http://www.w3.org/2000/svg" aria-label="Muñeco de nieve">
+        <path d="M18 35L8 27M11 30L8 34M13 31L13 26" stroke="#78350F" stroke-width="2.5" stroke-linecap="round" />
+        <path d="M46 35L56 27M53 30L56 34M51 31L51 26" stroke="#78350F" stroke-width="2.5" stroke-linecap="round" />
+        <circle cx="32" cy="48" r="13" fill="#F8FAFC" />
+        <circle cx="32" cy="33" r="10" fill="#F8FAFC" />
+        <circle cx="32" cy="20" r="8" fill="#FFFFFF" />
+        <path d="M24 26.5C27 28.5 37 28.5 40 26.5" stroke="#DC2626" stroke-width="4" stroke-linecap="round" />
+        <path d="M36 27.5L38 37" stroke="#DC2626" stroke-width="3.5" stroke-linecap="round" />
+        <rect x="21" y="12" width="22" height="2.5" rx="1.2" fill="#1E293B" />
+        <rect x="25" y="4" width="14" height="8" rx="1.5" fill="#1E293B" />
+        <rect x="25" y="10" width="14" height="2" fill="#DC2626" />
+        <circle cx="29.5" cy="18.5" r="1.2" fill="#0F172A" />
+        <circle cx="34.5" cy="18.5" r="1.2" fill="#0F172A" />
+        <path d="M32 20.5L38 22L32 23Z" fill="#F97316" />
+        <circle cx="32" cy="33" r="1.4" fill="#0F172A" />
+        <circle cx="32" cy="38" r="1.4" fill="#0F172A" />
+        <circle cx="32" cy="46" r="1.4" fill="#0F172A" />
+    </svg>
+</ng-template>
+
+<ng-template #icoCampana let-clase let-retraso="retraso">
+    <svg [class]="clase" [style.animation-delay]="retraso" viewBox="0 0 64 64" fill="none"
+        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="32" cy="10" r="4" stroke="#D97706" stroke-width="3.5" />
+        <circle cx="32" cy="52" r="5.5" fill="#B45309" />
+        <path
+            d="M32 13C21 13 15 21 15 33C15 41 10 45 8 47C7 48 8 50 10 50H54C56 50 57 48 56 47C54 45 49 41 49 33C49 21 43 13 32 13Z"
+            fill="#FACC15" />
+        <path d="M23 19C19.5 23 18.5 28 18.5 34" stroke="#FEF08A" stroke-width="3" stroke-linecap="round" />
+        <path d="M10 47H54" stroke="#EAB308" stroke-width="2.5" stroke-linecap="round" />
+    </svg>
+</ng-template>
+
+
+<!-- =========================================================
+     PANTALLA
+     ========================================================= -->
 <div class="ruleta-shell relative isolate h-[100dvh] flex items-center justify-center overflow-hidden select-none"
     [attr.data-tema]="tema()">
 
+    <!-- FONDO -->
     <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
         <div class="nv-bg nv-bg-dark absolute inset-0"></div>
         <div class="nv-bg nv-bg-light absolute inset-0"></div>
@@ -21,139 +95,74 @@
         }
     </div>
 
-    <!-- DECORACIÓN LATERAL -->
+    <!-- LATERAL IZQUIERDO: logo + árbol y regalo -->
     <div class="nv-side left-[3%] hidden lg:flex">
-        <div class="nv-side-img" style="animation-delay: -3s">
-            @if (!esOscuro()) {
-            <img src="../../../assets/img/emenetLogo.webp" alt="">
-            }@else {
-            <img src="../../../assets/img/emenetLogoB.webp" alt="">
-            }
+        <div class="nv-side-img nv-side-img--logo">
+            <img [src]="logoUrl()" alt="EMENET">
         </div>
+
         <div class="nv-side-row">
-            <span class="nv-sway text-7xl lg:text-8xl">
-                <svg class="nv-sway w-[4.5rem] h-[4.5rem] lg:w-24 lg:h-24 shrink-0 drop-shadow-md" viewBox="0 0 64 64"
-                    fill="none" xmlns="http://w3.org" aria-label="Árbol de Navidad">
-                    <rect x="27" y="50" width="10" height="10" rx="1.5" fill="#78350F" />
-                    <path d="M32 10L12 34H22L10 46H20L8 54H56L44 46H54L42 34H52L32 10Z" fill="#15803D" />
-                    <path d="M32 10L15 32H49L32 10Z" fill="#16A34A" />
-                    <path
-                        d="M32 3L34.2 8.2L39.8 8.7L35.5 12.4L36.8 17.9L32 15L27.2 17.9L28.5 12.4L24.2 8.7L29.8 8.2L32 3Z"
-                        fill="#FACC15" />
-                    <circle cx="26" cy="26" r="2.2" fill="#EF4444" />
-                    <circle cx="37" cy="29" r="2.2" fill="#3B82F6" />
-                    <circle cx="22" cy="40" r="2.5" fill="#FACC15" />
-                    <circle cx="34" cy="41" r="2.5" fill="#EF4444" />
-                    <circle cx="43" cy="49" r="2.5" fill="#A855F7" />
-                    <circle cx="19" cy="50" r="2.5" fill="#38BDF8" />
-                </svg>
+            <span class="nv-sway">
+                <ng-container *ngTemplateOutlet="icoArbol; context: { $implicit: 'w-[4.5rem] h-[4.5rem] xl:w-24 xl:h-24' }"></ng-container>
             </span>
-            <span class="text-4xl lg:text-5xl -ml-2">
-                <svg class="w-9 h-9 lg:w-12 lg:h-12 -ml-2 shrink-0 drop-shadow-md" viewBox="0 0 64 64" fill="none"
-                    xmlns="http://w3.org" aria-label="Regalo">
-                    <rect x="12" y="26" width="40" height="32" rx="3" fill="#DC2626" />
-                    <rect x="9" y="19" width="46" height="9" rx="2.5" fill="#EF4444" />
-                    <rect x="28" y="19" width="8" height="39" fill="#FACC15" />
-                    <rect x="12" y="38" width="40" height="7" fill="#FACC15" />
-                    <path d="M32 19C32 19 21 19 19 13C17 7 25 6 30 13L32 19Z" fill="#EAB308" />
-                    <path d="M32 19C32 19 43 19 45 13C47 7 39 6 34 13L32 19Z" fill="#FACC15" />
-                </svg>
+            <span class="-ml-2">
+                <ng-container *ngTemplateOutlet="icoRegalo; context: { $implicit: 'w-9 h-9 xl:w-12 xl:h-12' }"></ng-container>
             </span>
         </div>
     </div>
 
+    <!-- LATERAL DERECHO: logo + regalo y muñeco -->
     <div class="nv-side right-[3%] hidden lg:flex">
-
-        <div class="nv-side-img" style="animation-delay: -3s">
-            @if (!esOscuro()) {
-            <img src="../../../assets/img/emenetLogo.webp" alt="">
-            }@else {
-            <img src="../../../assets/img/emenetLogoB.webp" alt="">
-            }
+        <div class="nv-side-img nv-side-img--logo" style="animation-delay: -3s">
+            <img [src]="logoUrl()" alt="EMENET">
         </div>
 
         <div class="nv-side-row">
-            <span class="text-4xl lg:text-5xl -mr-2">
-                <svg class="w-9 h-9 lg:w-12 lg:h-12 -ml-2 shrink-0 drop-shadow-md" viewBox="0 0 64 64" fill="none"
-                    xmlns="http://w3.org" aria-label="Regalo">
-                    <rect x="12" y="26" width="40" height="32" rx="3" fill="#DC2626" />
-                    <rect x="9" y="19" width="46" height="9" rx="2.5" fill="#EF4444" />
-                    <rect x="28" y="19" width="8" height="39" fill="#FACC15" />
-                    <rect x="12" y="38" width="40" height="7" fill="#FACC15" />
-                    <path d="M32 19C32 19 21 19 19 13C17 7 25 6 30 13L32 19Z" fill="#EAB308" />
-                    <path d="M32 19C32 19 43 19 45 13C47 7 39 6 34 13L32 19Z" fill="#FACC15" />
-                </svg>
+            <span class="-mr-2">
+                <ng-container *ngTemplateOutlet="icoRegalo; context: { $implicit: 'w-9 h-9 xl:w-12 xl:h-12' }"></ng-container>
             </span>
-            <span class="nv-sway text-7xl lg:text-8xl" style="animation-delay: -2s">
-                <svg class="nv-sway w-[4.5rem] h-[4.5rem] lg:w-24 lg:h-24 shrink-0 drop-shadow-md"
-                    style="animation-delay: -2s" viewBox="0 0 64 64" fill="none" xmlns="http://w3.org"
-                    aria-label="Muñeco de nieve">
-                    <path d="M18 35L8 27M11 30L8 34M13 31L13 26" stroke="#78350F" stroke-width="2.5"
-                        stroke-linecap="round" />
-                    <path d="M46 35L56 27M53 30L56 34M51 31L51 26" stroke="#78350F" stroke-width="2.5"
-                        stroke-linecap="round" />
-                    <circle cx="32" cy="48" r="13" fill="#F8FAFC" />
-                    <circle cx="32" cy="33" r="10" fill="#F8FAFC" />
-                    <circle cx="32" cy="20" r="8" fill="#FFFFFF" />
-                    <path d="M24 26.5C27 28.5 37 28.5 40 26.5" stroke="#DC2626" stroke-width="4"
-                        stroke-linecap="round" />
-                    <path d="M36 27.5L38 37" stroke="#DC2626" stroke-width="3.5" stroke-linecap="round" />
-                    <rect x="21" y="12" width="22" height="2.5" rx="1.2" fill="#1E293B" />
-                    <rect x="25" y="4" width="14" height="8" rx="1.5" fill="#1E293B" />
-                    <rect x="25" y="10" width="14" height="2" fill="#DC2626" />
-                    <circle cx="29.5" cy="18.5" r="1.2" fill="#0F172A" />
-                    <circle cx="34.5" cy="18.5" r="1.2" fill="#0F172A" />
-                    <path d="M32 20.5L38 22L32 23Z" fill="#F97316" />
-                    <circle cx="32" cy="33" r="1.4" fill="#0F172A" />
-                    <circle cx="32" cy="38" r="1.4" fill="#0F172A" />
-                    <circle cx="32" cy="46" r="1.4" fill="#0F172A" />
-                </svg>
-
+            <span class="nv-sway" style="animation-delay: -2s">
+                <ng-container *ngTemplateOutlet="icoMunieco; context: { $implicit: 'w-[4.5rem] h-[4.5rem] xl:w-24 xl:h-24' }"></ng-container>
             </span>
         </div>
     </div>
 
     <!-- CONTROLES FLOTANTES -->
     <div class="absolute top-4 right-4 z-30 flex items-center gap-2">
-        <button type="button" class="nv-btn" (click)="abrirModalReinicio()">
-            <span>Reiniciar sorteo</span>
-            <span class="nv-count tabular-nums">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2" class="h-4 w-4">
-                    <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
-                    <path d="M3 3v5h5" />
-                </svg>
-            </span>
+
+        <button type="button" class="nv-btn" (click)="abrirModalReinicio()" [disabled]="girando()"
+            aria-label="Reiniciar sorteo">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                <path d="M3 3v5h5" />
+            </svg>
+            <span class="hidden sm:inline">Reiniciar sorteo</span>
         </button>
 
-        <button type="button" class="nv-btn" (click)="mostrarEditor.set(!mostrarEditor())" [disabled]="girando()"
+        <button type="button" class="nv-btn" (click)="abrirEditor()" [disabled]="girando()"
             aria-label="Editar participantes">
-            <span>Participantes</span>
+            <span class="hidden sm:inline">Participantes</span>
             <span class="nv-count tabular-nums">{{ opciones().length }}</span>
         </button>
 
-        <button type="button" class="nv-btn inline-flex items-center justify-center"
-            (click)="sonidoActivo.set(!sonidoActivo())"
+        <button type="button" class="nv-btn" (click)="sonidoActivo.set(!sonidoActivo())"
             [attr.aria-label]="sonidoActivo() ? 'Desactivar sonido' : 'Activar sonido'">
-            @if (sonidoActivo()) {
-            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="w-6 h-6" [class.opacity-75]="!sonidoActivo()" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
                 <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fill-opacity="0.2" />
+                @if (sonidoActivo()) {
                 <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
                 <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-            </svg>
-            } @else {
-            <svg class="w-6 h-6 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" fill-opacity="0.2" />
+                } @else {
                 <line x1="23" y1="9" x2="17" y2="15" />
                 <line x1="17" y1="9" x2="23" y2="15" />
+                }
             </svg>
-            }
         </button>
 
-
-        <button type="button" class="nv-btn inline-flex items-center justify-center" (click)="alternarTema()"
+        <button type="button" class="nv-btn" (click)="alternarTema()"
             [attr.aria-label]="esOscuro() ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'">
             @if (esOscuro()) {
             <svg class="nv-pop w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -164,18 +173,11 @@
             <svg class="nv-pop w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="4" fill="currentColor" fill-opacity="0.2" />
-                <path d="M12 2v2" />
-                <path d="M12 20v2" />
-                <path d="m4.93 4.93 1.41 1.41" />
-                <path d="m17.66 17.66 1.41 1.41" />
-                <path d="M2 12h2" />
-                <path d="M20 12h2" />
-                <path d="m6.34 17.66-1.41 1.41" />
-                <path d="m19.07 4.93-1.41 1.41" />
+                <path d="M12 2v2M12 20v2M2 12h2M20 12h2" />
+                <path d="m4.93 4.93 1.41 1.41M17.66 17.66l1.41 1.41M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
             </svg>
             }
         </button>
-
     </div>
 
     <!-- RULETA -->
@@ -183,6 +185,7 @@
 
         <div class="nv-halo" [class.fast]="girando()"></div>
 
+        <!-- Destellos orbitando -->
         <div class="nv-orbit absolute -inset-[10%] pointer-events-none" [class.fast]="girando()">
             @for (s of [0,1,2,3,4,5,6,7]; track s) {
             <div class="absolute inset-0" [style.transform]="'rotate(' + (s * 45) + 'deg)'">
@@ -202,7 +205,7 @@
             </div>
         </div>
 
-        <!-- Guirnalda de luces sobre la corona -->
+        <!-- Guirnalda de luces -->
         <div class="absolute inset-0 pointer-events-none">
             @for (i of luces; track i) {
             <div class="absolute -inset-3.5" [style.transform]="'rotate(' + (i * 360 / luces.length) + 'deg)'">
@@ -214,48 +217,19 @@
         </div>
 
         <!-- Campanas y regalo sobre la corona -->
-        <div
-            class="absolute left-[10%] bottom-[10%] -translate-x-1/2 translate-y-1/2 z-20 pointer-events-none drop-shadow-lg">
-            <svg class="nv-bell w-[1.875rem] h-[1.875rem] sm:w-9 sm:h-9" viewBox="0 0 64 64" fill="none"
-                xmlns="http://w3.org" aria-hidden="true">
-                <circle cx="32" cy="10" r="4" stroke="#D97706" stroke-width="3.5" />
-                <circle cx="32" cy="52" r="5.5" fill="#B45309" />
-                <path
-                    d="M32 13C21 13 15 21 15 33C15 41 10 45 8 47C7 48 8 50 10 50H54C56 50 57 48 56 47C54 45 49 41 49 33C49 21 43 13 32 13Z"
-                    fill="#FACC15" />
-                <path d="M23 19C19.5 23 18.5 28 18.5 34" stroke="#FEF08A" stroke-width="3" stroke-linecap="round" />
-                <path d="M10 47H54" stroke="#EAB308" stroke-width="2.5" stroke-linecap="round" />
-            </svg>
+        <div class="absolute left-[10%] bottom-[10%] -translate-x-1/2 translate-y-1/2 z-20 pointer-events-none drop-shadow-lg">
+            <ng-container *ngTemplateOutlet="icoCampana; context: { $implicit: 'nv-bell w-[1.875rem] h-[1.875rem] sm:w-9 sm:h-9' }"></ng-container>
         </div>
 
-        <div
-            class="absolute right-[10%] bottom-[10%] translate-x-1/2 translate-y-1/2 z-20 pointer-events-none drop-shadow-lg">
-            <svg class="nv-bell w-[1.875rem] h-[1.875rem] sm:w-9 sm:h-9" style="animation-delay: -1.2s"
-                viewBox="0 0 64 64" fill="none" xmlns="http://w3.org" aria-hidden="true">
-                <circle cx="32" cy="10" r="4" stroke="#D97706" stroke-width="3.5" />
-                <circle cx="32" cy="52" r="5.5" fill="#B45309" />
-                <path
-                    d="M32 13C21 13 15 21 15 33C15 41 10 45 8 47C7 48 8 50 10 50H54C56 50 57 48 56 47C54 45 49 41 49 33C49 21 43 13 32 13Z"
-                    fill="#FACC15" />
-                <path d="M23 19C19.5 23 18.5 28 18.5 34" stroke="#FEF08A" stroke-width="3" stroke-linecap="round" />
-                <path d="M10 47H54" stroke="#EAB308" stroke-width="2.5" stroke-linecap="round" />
-            </svg>
+        <div class="absolute right-[10%] bottom-[10%] translate-x-1/2 translate-y-1/2 z-20 pointer-events-none drop-shadow-lg">
+            <ng-container *ngTemplateOutlet="icoCampana; context: { $implicit: 'nv-bell w-[1.875rem] h-[1.875rem] sm:w-9 sm:h-9', retraso: '-1.2s' }"></ng-container>
         </div>
 
-        <div
-            class="absolute left-1/2 -bottom-5 -translate-x-1/2 z-20 pointer-events-none text-3xl sm:text-4xl drop-shadow-lg">
-            <svg class="w-9 h-9 lg:w-12 lg:h-12 -ml-2 shrink-0 drop-shadow-md" viewBox="0 0 64 64" fill="none"
-                xmlns="http://w3.org" aria-label="Regalo">
-                <rect x="12" y="26" width="40" height="32" rx="3" fill="#DC2626" />
-                <rect x="9" y="19" width="46" height="9" rx="2.5" fill="#EF4444" />
-                <rect x="28" y="19" width="8" height="39" fill="#FACC15" />
-                <rect x="12" y="38" width="40" height="7" fill="#FACC15" />
-                <path d="M32 19C32 19 21 19 19 13C17 7 25 6 30 13L32 19Z" fill="#EAB308" />
-                <path d="M32 19C32 19 43 19 45 13C47 7 39 6 34 13L32 19Z" fill="#FACC15" />
-            </svg>
+        <div class="absolute left-1/2 -bottom-5 -translate-x-1/2 z-20 pointer-events-none drop-shadow-lg">
+            <ng-container *ngTemplateOutlet="icoRegalo; context: { $implicit: 'w-9 h-9 lg:w-12 lg:h-12' }"></ng-container>
         </div>
 
-        <!-- Puntero: pin dorado con estrella -->
+        <!-- Puntero -->
         <div class="absolute -top-[42px] inset-x-0 z-30 flex justify-center pointer-events-none">
             <div class="nv-pin-wrap" [class.nv-pin-tick]="girando()">
                 <div class="nv-pin"><span>★</span></div>
@@ -266,7 +240,8 @@
         <div class="absolute inset-0 z-20 flex items-center justify-center pointer-events-none">
             <button type="button"
                 class="nv-ornament pointer-events-auto relative w-[22%] max-w-[136px] aspect-square rounded-full flex items-center justify-center"
-                [class.nv-ornament-idle]="!girando()" (click)="girar()" [disabled]="girando() || opciones().length < 2">
+                [class.nv-ornament-idle]="!girando()" (click)="girar()"
+                [disabled]="girando() || opciones().length < 2">
 
                 <span class="nv-cap"></span>
                 <span class="nv-gloss"></span>
@@ -305,7 +280,6 @@
         <div class="nv-modal-border relative w-full max-w-xl mx-4">
             <div class="nv-modal-card">
 
-                <!-- Bastón de caramelo -->
                 <div class="nv-candy nv-candy-top"></div>
 
                 <!-- Luces colgando -->
@@ -317,96 +291,26 @@
                 </div>
 
                 <div class="nv-gift mt-6">
-                    @if (esOscuro()) {
-                    <img src="../../../assets/img/emenetLogoB.webp" alt="Logo emenet"
-                        class="w-50 sm:w-60 h-auto mx-auto opacity-90">
-                    } @else {
-                    <img src="../../../assets/img/emenetLogo.webp" alt="Logo emenet"
-                        class="w-24 sm:w-28 h-auto mx-auto opacity-90">
-                    }
+                    <img [src]="logoUrl()" alt="Logo emenet" class="w-44 sm:w-56 h-auto mx-auto opacity-90">
                 </div>
-                <br><br>
-                <!-- <div class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border shadow-lg" [ngClass]="premio.tipoPremio === 'chico'
-        ? 'bg-emerald-500/10 border-emerald-400/40 text-emerald-400'
-        : 'bg-amber-400/15 border-amber-400/60 text-amber-300 shadow-amber-500/10'">
 
-                    @if (premio.tipoPremio === 'chico') {
-                    <span>
-                        <svg class="w-9 h-9 lg:w-12 lg:h-12 -ml-2 shrink-0 drop-shadow-md" viewBox="0 0 64 64"
-                            fill="none" xmlns="http://w3.org" aria-label="Regalo">
-                            <rect x="12" y="26" width="40" height="32" rx="3" fill="#DC2626" />
-                            <rect x="9" y="19" width="46" height="9" rx="2.5" fill="#EF4444" />
-                            <rect x="28" y="19" width="8" height="39" fill="#FACC15" />
-                            <rect x="12" y="38" width="40" height="7" fill="#FACC15" />
-                            <path d="M32 19C32 19 21 19 19 13C17 7 25 6 30 13L32 19Z" fill="#EAB308" />
-                            <path d="M32 19C32 19 43 19 45 13C47 7 39 6 34 13L32 19Z" fill="#FACC15" />
-                        </svg>
-                    </span>
-                    <span class="text-xs font-extrabold uppercase tracking-[0.2em]">
-                        Premio chico
-                    </span>
-                    } @else {
-                    <span>
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" class="w-8 h-8">
-                            <defs>
-                                <linearGradient id="trofeoOro" x1="10" y1="5" x2="54" y2="60"
-                                    gradientUnits="userSpaceOnUse">
-                                    <stop stop-color="#FFF1A8" />
-                                    <stop offset=".45" stop-color="#E8B83F" />
-                                    <stop offset="1" stop-color="#A66B12" />
-                                </linearGradient>
-                            </defs>
-                            <path d="M17 13H9V23C9 31 14 36 22 37" stroke="url(#trofeoOro)" stroke-width="5"
-                                stroke-linecap="round" />
-                            <path d="M47 13H55V23C55 31 50 36 42 37" stroke="url(#trofeoOro)" stroke-width="5"
-                                stroke-linecap="round" />
-                            <path d="M17 9H47V24C47 35 40 43 32 43C24 43 17 35 17 24V9Z" fill="url(#trofeoOro)"
-                                stroke="#FFF0A6" stroke-width="1.5" />
-                            <path
-                                d="M32 14L35.2 21L43 22L37.3 27.2L38.8 35L32 31L25.2 35L26.7 27.2L21 22L28.8 21L32 14Z"
-                                fill="#FFF8D8" />
-                            <path d="M27 43V50H37V43" fill="#C58A22" />
-                            <path d="M22 50H42V55H22V50Z" fill="url(#trofeoOro)" stroke="#FFF0A6" stroke-width="1" />
-                            <path d="M18 56H46V60H18V56Z" fill="#A66B12" />
-                        </svg>
-
-                    </span>
-                    <span class="text-xs font-extrabold uppercase tracking-[0.2em]">
-                        ¡Premio grande!
-                    </span>
-                    }
-                </div>-->
-
-                <h3 class="nv-winner-name mt-2"
-                    [class.name-medium]="premio.etiqueta.length > 22 && premio.etiqueta.length <= 36"
-                    [class.name-long]="premio.etiqueta.length > 36">
+                <h3 class="nv-winner-name mt-8" [class]="claseNombre()">
                     {{ premio.etiqueta }}
                 </h3>
 
-                @if (premio.numeroAsignado !== undefined) {
-                <div class="mt-4 flex items-center justify-center gap-2.5 text-xl" [ngClass]="premio.tipoPremio === 'chico'
-            ? 'text-emerald-400/80'
-            : 'text-amber-400/80'">
-
-
-                    <span class="font-bold tabular-nums">
-                        #{{ premio.numeroAsignado.toString().padStart(2, '0') }}
-                    </span>
-
-                    <span class="text-[10px] opacity-50">
-                        / {{ premio.tipoPremio === 'chico' ? '24' : '45' }}
-                    </span>
+                @if (numeroGanador(); as numero) {
+                <div class="mt-4 flex items-center justify-center gap-2.5 text-xl text-emerald-500">
+                    <span class="font-bold tabular-nums">{{ numero }}</span>
+                    <span class="text-xs opacity-60">/ {{ totalParticipantes() }}</span>
                 </div>
                 }
 
-
                 <div class="nv-divider mt-4"><span></span><b>❄</b><span></span></div>
-                <p class="nv-soft mt-3 text-xs sm:text-sm">¡Felices fiestas les desea el equipo de emenet!</p>
 
+                <p class="nv-soft mt-3 text-xs sm:text-sm">¡Felices fiestas les desea el equipo de emenet!</p>
 
                 <button type="button" class="nv-btn-primary mt-5 inline-flex items-center justify-center gap-2.5"
                     (click)="quitarGanadorActual()">
-                    <!-- Regalo SVG -->
                     <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                         stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <polyline points="20 12 20 22 4 22 4 12" />
@@ -417,187 +321,94 @@
                     </svg>
                     <span>¡Girar de nuevo!</span>
                 </button>
-
-
             </div>
         </div>
     </div>
     }
-
 
     <!-- MODAL EDITOR DE PARTICIPANTES -->
     @if (mostrarEditor()) {
     <div class="nv-backdrop fixed inset-0 z-[60] flex items-center justify-center p-4">
-
         <div class="nv-panel nv-pop-in w-full max-w-4xl max-h-[90dvh] flex flex-col rounded-3xl overflow-hidden">
 
-            <!-- ENCABEZADO -->
             <div class="px-6 py-5 flex items-start justify-between gap-4 shrink-0"
                 style="border-bottom: 1px solid var(--glass-border)">
-
                 <div>
                     <p class="text-[10px] uppercase tracking-[0.26em] font-bold" style="color: var(--accent)">
                         Configuración
                     </p>
-
-                    <h2 class="text-xl font-bold tracking-tight mt-1">
-                        Participantes del sorteo
-                    </h2>
-
+                    <h2 class="text-xl font-bold tracking-tight mt-1">Participantes del sorteo</h2>
                     <p class="text-xs nv-soft mt-1">
-                        Administra los participantes de cada categoría.
-                        Todos participan en una misma ruleta.
+                        Un nombre por línea o separados por comas.
                     </p>
                 </div>
 
-                <button type="button" class="nv-btn !w-8 !h-8 !min-w-0 !p-0 text-xs" (click)="mostrarEditor.set(false)"
-                    aria-label="Cerrar">
-                    ✕
-                </button>
+                <button type="button" class="nv-btn !w-8 !h-8 !min-w-0 !p-0 text-xs" (click)="cerrarEditor()"
+                    aria-label="Cerrar sin guardar">✕</button>
             </div>
 
-            <!-- LISTAS -->
             <div class="p-5 sm:p-6 overflow-y-auto flex-1">
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <textarea rows="12" [value]="textoParticipantes()" (input)="actualizarTexto($event)"
+                    class="nv-input w-full resize-y min-h-[220px] rounded-2xl p-4 text-sm font-mono leading-relaxed outline-none"
+                    placeholder="Ana Pérez&#10;Carlos Mendoza&#10;Lucía Ramírez..."></textarea>
 
-                    <!-- PREMIO CHICO -->
-                    <div class="rounded-2xl p-4 sm:p-5"
-                        style="background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16,185,129,.25)">
-
-                        <div class="flex items-center justify-between gap-2 mb-3">
-                            <div>
-                                <h3 class="font-bold text-base">Premio chico</h3>
-                                <p class="text-xs nv-soft mt-1">
-                                    Participantes de esta categoría
-                                </p>
-                            </div>
-
-                            <span class="nv-count tabular-nums">
-                                {{ participantesPremioChico().length }}
-                            </span>
-                        </div>
-
-                        <textarea id="listaPremioChico" rows="10"
-                            class="nv-input w-full resize-y min-h-[200px] rounded-2xl p-4 text-sm font-mono leading-relaxed outline-none"
-                            [value]="textoPremioChico()" (input)="aplicarListaPremioChico($any($event.target).value)"
-                            placeholder="Ana Pérez&#10;Carlos Mendoza&#10;Lucía Ramírez...">
-                    </textarea>
-
-                    </div>
-
-                    <!-- PREMIO GRANDE -->
-                    <div class="rounded-2xl p-4 sm:p-5"
-                        style="background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245,158,11,.25)">
-
-                        <div class="flex items-center justify-between gap-2 mb-3">
-                            <div>
-                                <h3 class="font-bold text-base">Premio grande</h3>
-                                <p class="text-xs nv-soft mt-1">
-                                    Participantes de esta categoría
-                                </p>
-                            </div>
-
-                            <span class="nv-count tabular-nums">
-                                {{ participantesPremioGrande().length }}
-                            </span>
-                        </div>
-
-                        <textarea id="listaPremioGrande" rows="10"
-                            class="nv-input w-full resize-y min-h-[200px] rounded-2xl p-4 text-sm font-mono leading-relaxed outline-none"
-                            [value]="textoPremioGrande()" (input)="aplicarListaPremioGrande($any($event.target).value)"
-                            placeholder="Pedro López&#10;María González&#10;Juan Ramírez...">
-                    </textarea>
-
-                    </div>
-
-                </div>
-
-                <!-- RESUMEN -->
-                <div class="mt-5 flex flex-wrap items-center justify-between gap-3 text-xs nv-soft">
-
+                <div class="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs nv-soft">
                     <span>
-                        Total en la ruleta:
-                        <strong class="tabular-nums">
-                            {{ opciones().length }}
-                        </strong>
+                        En la lista:
+                        <strong class="tabular-nums" style="color: var(--accent)">{{ nombresEnEditor() }}</strong>
                         participantes
                     </span>
-
-                    <span>
-                        Un nombre por línea o separados por comas.
-                    </span>
-
+                    <span>Si cambias la lista, el sorteo y la numeración empiezan de nuevo.</span>
                 </div>
 
-                <!-- CERRAR -->
-                <button type="button" class="nv-btn-gold w-full mt-5" (click)="mostrarEditor.set(false)">
+                <button type="button" class="nv-btn-gold" (click)="guardarYCerrarEditor()">
                     Guardar y cerrar
                 </button>
+            </div>
+        </div>
+    </div>
+    }
 
+    <!-- MODAL DE REINICIO -->
+    @if (mostrarModalReinicio()) {
+    <div class="nv-backdrop fixed inset-0 z-[100] flex items-center justify-center p-4"
+        (click)="cerrarModalReinicio()">
+
+        <div class="nv-panel nv-pop-in w-full max-w-sm overflow-hidden rounded-3xl" (click)="$event.stopPropagation()">
+
+            <div class="flex justify-center pt-7">
+                <div class="flex h-16 w-16 items-center justify-center rounded-2xl"
+                    style="color: var(--accent); background: rgba(252, 211, 77, 0.12); border: 1px solid rgba(252, 211, 77, 0.3)">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.7" class="h-8 w-8" aria-hidden="true">
+                        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                        <path d="M3 3v5h5" />
+                    </svg>
+                </div>
+            </div>
+
+            <div class="px-6 pt-5 text-center">
+                <span class="text-[10px] font-extrabold uppercase tracking-[0.25em]" style="color: var(--accent)">
+                    Nuevo comienzo
+                </span>
+                <h3 class="mt-2 text-xl font-black">¿Reiniciar sorteo?</h3>
+                <p class="mt-3 text-sm leading-relaxed nv-soft">
+                    Se recuperarán todos los participantes originales y podrás comenzar nuevamente.
+                </p>
+            </div>
+
+            <div class="flex gap-3 p-6">
+                <button type="button" class="nv-btn !h-12 !rounded-xl flex-1 font-bold"
+                    (click)="cerrarModalReinicio()">
+                    Cancelar
+                </button>
+                <button type="button" class="nv-btn-gold !mt-0 !w-auto flex-1" (click)="reiniciarSorteo()">
+                    Reiniciar
+                </button>
             </div>
         </div>
     </div>
     }
 
 </div>
-
-
-
-@if (mostrarModalReinicio()) {
-<div class="fixed inset-0 z-[100] flex items-center justify-center
-               bg-black/70 backdrop-blur-sm p-4" (click)="cerrarModalReinicio()">
-
-    <div class="w-full max-w-sm overflow-hidden rounded-3xl
-                   border border-amber-400/20 bg-slate-950
-                   shadow-2xl shadow-black/40" (click)="$event.stopPropagation()">
-
-        <!-- Icono -->
-        <div class="flex justify-center pt-7">
-            <div class="flex h-16 w-16 items-center justify-center
-                            rounded-2xl border border-amber-400/30
-                            bg-amber-400/10 text-amber-400">
-
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="1.7" class="h-8 w-8">
-                    <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
-                    <path d="M3 3v5h5" />
-                </svg>
-            </div>
-        </div>
-
-        <!-- Texto -->
-        <div class="px-6 pt-5 text-center">
-            <span class="text-[10px] font-extrabold uppercase
-                             tracking-[0.25em] text-amber-400">
-                Nuevo comienzo
-            </span>
-
-            <h3 class="mt-2 text-xl font-black text-white">
-                ¿Reiniciar sorteo?
-            </h3>
-
-            <p class="mt-3 text-sm leading-relaxed text-slate-400">
-                Se recuperarán todos los participantes originales
-                y podrás comenzar nuevamente.
-            </p>
-        </div>
-
-        <!-- Botones -->
-        <div class="flex gap-3 p-6">
-            <button type="button" (click)="cerrarModalReinicio()" class="flex-1 rounded-xl border border-white/10
-                           bg-white/5 px-4 py-3 text-sm font-bold
-                           text-slate-300 transition hover:bg-white/10">
-                Cancelar
-            </button>
-
-            <button type="button" (click)="reiniciarSorteo()" class="flex-1 rounded-xl bg-amber-400 px-4 py-3
-                           text-sm font-black text-slate-950
-                           transition hover:bg-amber-300">
-                Reiniciar
-            </button>
-        </div>
-
-    </div>
-</div>
-}
