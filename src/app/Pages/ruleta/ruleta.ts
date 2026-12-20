@@ -9,6 +9,8 @@ export interface OpcionNavidad {
   etiqueta: string;
   color: string;
   tipoPremio: TipoPremio;
+  numeroAsignado?: number;
+
 }
 
 type Tema = 'oscuro' | 'claro';
@@ -33,6 +35,9 @@ export class Ruleta implements AfterViewInit, OnDestroy {
 
   participantesPremioChico = signal<OpcionNavidad[]>([]);
   participantesPremioGrande = signal<OpcionNavidad[]>([]);
+  // Números que ya fueron entregados en cada categoría.
+  numerosPremioChico = signal<number[]>([]);
+  numerosPremioGrande = signal<number[]>([]);
 
   textoPremioChico = signal<string>(`
 AARON JOSUE ORTEGA ACERO
@@ -183,7 +188,9 @@ URIEL MELO GONZALEZ
   private guardarParticipantes(): void {
     const datos = {
       premioChico: this.participantesPremioChico(),
-      premioGrande: this.participantesPremioGrande()
+      premioGrande: this.participantesPremioGrande(),
+      numerosPremioChico: this.numerosPremioChico(),
+      numerosPremioGrande: this.numerosPremioGrande()
     };
 
     localStorage.setItem(this.STORAGE_KEY, JSON.stringify(datos));
@@ -208,6 +215,17 @@ URIEL MELO GONZALEZ
       );
       this.textoPremioGrande.set(
         datos.premioGrande.map((p: OpcionNavidad) => p.etiqueta).join('\n')
+      );
+      this.numerosPremioChico.set(
+        Array.isArray(datos.numerosPremioChico)
+          ? datos.numerosPremioChico
+          : []
+      );
+
+      this.numerosPremioGrande.set(
+        Array.isArray(datos.numerosPremioGrande)
+          ? datos.numerosPremioGrande
+          : []
       );
       return true;
     } catch {
@@ -237,7 +255,10 @@ URIEL MELO GONZALEZ
       datos.premioGrande.map((p: OpcionNavidad) => p.etiqueta).join('\n')
     );
     this.ganador.set(null);
+    this.numerosPremioChico.set([]);
+this.numerosPremioGrande.set([]);
     this.mostrarModalReinicio.set(false);
+    
     this.actualizarRuleta();
   }
 
@@ -506,52 +527,134 @@ URIEL MELO GONZALEZ
   }
 
   girar(): void {
-    if (this.girando()) return;
-    const items = this.opciones();
-    const total = items.length;
-    if (total < 2) return;
-    // Inicia el sonido.
-    this.audio.inicioGiro();
-    const pasoGrados = 360 / total;
-    const indice = Math.floor(Math.random() * total);
-    const centroSegmento = indice * pasoGrados + pasoGrados / 2;
-    const vueltasExtra = 360 * 8;
-    const anguloBase = ((this.anguloActual % 360) + 360) % 360;
-    const delta = (360 - centroSegmento - anguloBase + 360) % 360;
-    const inicio = this.anguloActual;
-    const destino = inicio + vueltasExtra + delta;
-    const duracion = 6500;
-    const tiempoInicio = performance.now();
-    this.ganador.set(null);
-    this.indiceGanador = -1;
-    this.girando.set(true);
-    this.ultimoIndiceTick = -1;
-    const animar = (ahora: number): void => {
-      const progreso = Math.min((ahora - tiempoInicio) / duracion, 1);
-      const ease = 1 - Math.pow(1 - progreso, 4);
-      this.anguloActual = inicio + (destino - inicio) * ease;
-      const anguloNormalizado = ((360 - (this.anguloActual % 360)) + 360) % 360;
-      const indiceActual = Math.floor(anguloNormalizado / pasoGrados);
-      if (indiceActual !== this.ultimoIndiceTick) {
-        this.ultimoIndiceTick = indiceActual;
-        if (ahora - this.ultimoTickMs > 45) {
-          this.ultimoTickMs = ahora;
-          this.audio.tick();
-        }
-      }
+  if (this.girando()) return;
 
-      this.dibujarRuleta();
-      if (progreso < 1) {
-        this.animacionId = requestAnimationFrame(animar);
-      } else {
-        this.animacionId = null;
-        this.anguloActual = destino;
-        this.girando.set(false);
-        this.indiceGanador = indice;
-        this.ganador.set(items[indice]);
-        this.audio.ganador();
-      }
-    };
-    this.animacionId = requestAnimationFrame(animar);
+  const items = this.opciones();
+
+  if (items.length < 2) return;
+
+  // Participantes que todavía pueden recibir un número.
+  const elegibles = items
+    .map((item, indice) => ({ item, indice }))
+    .filter(({ item }) => this.hayNumerosDisponibles(item.tipoPremio));
+
+  if (elegibles.length === 0) {
+    return;
   }
+
+  // Seleccionamos un ganador entre los participantes elegibles.
+  const seleccionado = elegibles[
+    Math.floor(Math.random() * elegibles.length)
+  ];
+
+  const indice = seleccionado.indice;
+
+  this.audio.inicioGiro();
+
+  const total = items.length;
+  const pasoGrados = 360 / total;
+
+  const centroSegmento = indice * pasoGrados + pasoGrados / 2;
+  const vueltasExtra = 360 * 8;
+
+  const anguloBase = ((this.anguloActual % 360) + 360) % 360;
+  const delta = (360 - centroSegmento - anguloBase + 360) % 360;
+
+  const inicio = this.anguloActual;
+  const destino = inicio + vueltasExtra + delta;
+
+  const duracion = 6500;
+  const tiempoInicio = performance.now();
+
+  this.ganador.set(null);
+  this.indiceGanador = -1;
+  this.girando.set(true);
+  this.ultimoIndiceTick = -1;
+
+  const animar = (ahora: number): void => {
+    const progreso = Math.min((ahora - tiempoInicio) / duracion, 1);
+    const ease = 1 - Math.pow(1 - progreso, 4);
+
+    this.anguloActual = inicio + (destino - inicio) * ease;
+
+    const anguloNormalizado =
+      ((360 - (this.anguloActual % 360)) + 360) % 360;
+
+    const indiceActual = Math.floor(anguloNormalizado / pasoGrados);
+
+    if (indiceActual !== this.ultimoIndiceTick) {
+      this.ultimoIndiceTick = indiceActual;
+
+      if (ahora - this.ultimoTickMs > 45) {
+        this.ultimoTickMs = ahora;
+        this.audio.tick();
+      }
+    }
+
+    this.dibujarRuleta();
+
+    if (progreso < 1) {
+      this.animacionId = requestAnimationFrame(animar);
+    } else {
+      this.animacionId = null;
+      this.anguloActual = destino;
+      this.girando.set(false);
+      this.indiceGanador = indice;
+
+      const numero = this.asignarNumero(
+        seleccionado.item.tipoPremio
+      );
+
+      if (numero === null) return;
+
+      this.ganador.set({
+        ...seleccionado.item,
+        numeroAsignado: numero
+      });
+
+      this.audio.ganador();
+    }
+  };
+
+  this.animacionId = requestAnimationFrame(animar);
+}
+
+  private hayNumerosDisponibles(tipo: TipoPremio): boolean {
+    const usados = tipo === 'chico'
+      ? this.numerosPremioChico()
+      : this.numerosPremioGrande();
+
+    const limite = tipo === 'chico' ? 24 : 45;
+
+    return usados.length < limite;
+  }
+
+  private asignarNumero(tipo: TipoPremio): number | null {
+    const usados = tipo === 'chico'
+      ? this.numerosPremioChico()
+      : this.numerosPremioGrande();
+
+    const limite = tipo === 'chico' ? 24 : 45;
+
+    const disponibles = Array.from(
+      { length: limite },
+      (_, i) => i + 1
+    ).filter(numero => !usados.includes(numero));
+
+    if (disponibles.length === 0) return null;
+
+    const indice = Math.floor(Math.random() * disponibles.length);
+    const numero = disponibles[indice];
+
+    if (tipo === 'chico') {
+      this.numerosPremioChico.update(actuales => [...actuales, numero]);
+    } else {
+      this.numerosPremioGrande.update(actuales => [...actuales, numero]);
+    }
+
+    this.guardarParticipantes();
+
+    return numero;
+  }
+
 }

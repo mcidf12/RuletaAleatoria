@@ -326,7 +326,7 @@
                     }
                 </div>
                 <br><br>
-                <div class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border shadow-lg" [ngClass]="premio.tipoPremio === 'chico'
+                <!-- <div class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border shadow-lg" [ngClass]="premio.tipoPremio === 'chico'
         ? 'bg-emerald-500/10 border-emerald-400/40 text-emerald-400'
         : 'bg-amber-400/15 border-amber-400/60 text-amber-300 shadow-amber-500/10'">
 
@@ -375,13 +375,29 @@
                         ¡Premio grande!
                     </span>
                     }
-                </div>
+                </div>-->
 
                 <h3 class="nv-winner-name mt-2"
                     [class.name-medium]="premio.etiqueta.length > 22 && premio.etiqueta.length <= 36"
                     [class.name-long]="premio.etiqueta.length > 36">
                     {{ premio.etiqueta }}
                 </h3>
+
+                @if (premio.numeroAsignado !== undefined) {
+                <div class="mt-4 flex items-center justify-center gap-2.5 text-xl" [ngClass]="premio.tipoPremio === 'chico'
+            ? 'text-emerald-400/80'
+            : 'text-amber-400/80'">
+
+
+                    <span class="font-bold tabular-nums">
+                        #{{ premio.numeroAsignado.toString().padStart(2, '0') }}
+                    </span>
+
+                    <span class="text-[10px] opacity-50">
+                        / {{ premio.tipoPremio === 'chico' ? '24' : '45' }}
+                    </span>
+                </div>
+                }
 
 
                 <div class="nv-divider mt-4"><span></span><b>❄</b><span></span></div>
