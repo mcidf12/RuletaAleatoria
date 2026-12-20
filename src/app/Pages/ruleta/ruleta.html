@@ -115,6 +115,17 @@
 
     <!-- CONTROLES FLOTANTES -->
     <div class="absolute top-4 right-4 z-30 flex items-center gap-2">
+        <button type="button" class="nv-btn" (click)="abrirModalReinicio()">
+            <span>Reiniciar sorteo</span>
+            <span class="nv-count tabular-nums">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" class="h-4 w-4">
+                    <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                    <path d="M3 3v5h5" />
+                </svg>
+            </span>
+        </button>
+
         <button type="button" class="nv-btn" (click)="mostrarEditor.set(!mostrarEditor())" [disabled]="girando()"
             aria-label="Editar participantes">
             <span>Participantes</span>
@@ -345,10 +356,15 @@
                                     <stop offset="1" stop-color="#A66B12" />
                                 </linearGradient>
                             </defs>
-                            <path d="M17 13H9V23C9 31 14 36 22 37" stroke="url(#trofeoOro)" stroke-width="5" stroke-linecap="round" />
-                            <path d="M47 13H55V23C55 31 50 36 42 37" stroke="url(#trofeoOro)" stroke-width="5" stroke-linecap="round" />
-                            <path d="M17 9H47V24C47 35 40 43 32 43C24 43 17 35 17 24V9Z" fill="url(#trofeoOro)" stroke="#FFF0A6" stroke-width="1.5" />
-                            <path d="M32 14L35.2 21L43 22L37.3 27.2L38.8 35L32 31L25.2 35L26.7 27.2L21 22L28.8 21L32 14Z" fill="#FFF8D8" />
+                            <path d="M17 13H9V23C9 31 14 36 22 37" stroke="url(#trofeoOro)" stroke-width="5"
+                                stroke-linecap="round" />
+                            <path d="M47 13H55V23C55 31 50 36 42 37" stroke="url(#trofeoOro)" stroke-width="5"
+                                stroke-linecap="round" />
+                            <path d="M17 9H47V24C47 35 40 43 32 43C24 43 17 35 17 24V9Z" fill="url(#trofeoOro)"
+                                stroke="#FFF0A6" stroke-width="1.5" />
+                            <path
+                                d="M32 14L35.2 21L43 22L37.3 27.2L38.8 35L32 31L25.2 35L26.7 27.2L21 22L28.8 21L32 14Z"
+                                fill="#FFF8D8" />
                             <path d="M27 43V50H37V43" fill="#C58A22" />
                             <path d="M22 50H42V55H22V50Z" fill="url(#trofeoOro)" stroke="#FFF0A6" stroke-width="1" />
                             <path d="M18 56H46V60H18V56Z" fill="#A66B12" />
@@ -509,3 +525,63 @@
     }
 
 </div>
+
+
+
+@if (mostrarModalReinicio()) {
+<div class="fixed inset-0 z-[100] flex items-center justify-center
+               bg-black/70 backdrop-blur-sm p-4" (click)="cerrarModalReinicio()">
+
+    <div class="w-full max-w-sm overflow-hidden rounded-3xl
+                   border border-amber-400/20 bg-slate-950
+                   shadow-2xl shadow-black/40" (click)="$event.stopPropagation()">
+
+        <!-- Icono -->
+        <div class="flex justify-center pt-7">
+            <div class="flex h-16 w-16 items-center justify-center
+                            rounded-2xl border border-amber-400/30
+                            bg-amber-400/10 text-amber-400">
+
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.7" class="h-8 w-8">
+                    <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                    <path d="M3 3v5h5" />
+                </svg>
+            </div>
+        </div>
+
+        <!-- Texto -->
+        <div class="px-6 pt-5 text-center">
+            <span class="text-[10px] font-extrabold uppercase
+                             tracking-[0.25em] text-amber-400">
+                Nuevo comienzo
+            </span>
+
+            <h3 class="mt-2 text-xl font-black text-white">
+                ¿Reiniciar sorteo?
+            </h3>
+
+            <p class="mt-3 text-sm leading-relaxed text-slate-400">
+                Se recuperarán todos los participantes originales
+                y podrás comenzar nuevamente.
+            </p>
+        </div>
+
+        <!-- Botones -->
+        <div class="flex gap-3 p-6">
+            <button type="button" (click)="cerrarModalReinicio()" class="flex-1 rounded-xl border border-white/10
+                           bg-white/5 px-4 py-3 text-sm font-bold
+                           text-slate-300 transition hover:bg-white/10">
+                Cancelar
+            </button>
+
+            <button type="button" (click)="reiniciarSorteo()" class="flex-1 rounded-xl bg-amber-400 px-4 py-3
+                           text-sm font-black text-slate-950
+                           transition hover:bg-amber-300">
+                Reiniciar
+            </button>
+        </div>
+
+    </div>
+</div>
+}

@@ -1,5 +1,5 @@
 
-import { Component, ElementRef, ViewChild, AfterViewInit, OnDestroy, signal, computed, effect, inject} from '@angular/core';
+import { Component, ElementRef, ViewChild, AfterViewInit, OnDestroy, signal, computed, effect, inject } from '@angular/core';
 import { PixelSnow } from '../pixel-snow/pixel-snow';
 import { NavidadAudioService } from '../Services/navidad-audio.service';
 import { NgClass } from '@angular/common';
@@ -23,6 +23,10 @@ type Tema = 'oscuro' | 'claro';
 export class Ruleta implements AfterViewInit, OnDestroy {
 
   private readonly audio = inject(NavidadAudioService);
+  private readonly STORAGE_KEY = 'emenet_ruleta_participantes';
+  private readonly STORAGE_INICIAL_KEY = 'emenet_ruleta_participantes_iniciales';
+  mostrarModalReinicio = signal(false);
+
 
   @ViewChild('wheelCanvas', { static: true })
   canvasRef!: ElementRef<HTMLCanvasElement>;
@@ -119,9 +123,9 @@ URIEL MELO GONZALEZ
   readonly confeti = Array.from({ length: 36 }, (_, i) => i);
 
   private readonly TAMANO = 720;
-  private readonly PALETA = ['#C8102E','#0F7B4F','#0B4E94','#E0A526'];
+  private readonly PALETA = ['#C8102E', '#0F7B4F', '#0B4E94', '#E0A526'];
 
-  private readonly SIMBOLOS = ['❄\uFE0E','✦','❅'];
+  private readonly SIMBOLOS = ['❄\uFE0E', '✦', '❅'];
 
   private anguloActual = 0;
   private indiceGanador = -1;
@@ -131,15 +135,31 @@ URIEL MELO GONZALEZ
 
   constructor() {
 
-    effect(() => {this.audio.activo = this.sonidoActivo();});
+    effect(() => { this.audio.activo = this.sonidoActivo(); });
 
     effect(() => {
       this.tema();
-      if (this.canvasRef) {this.dibujarRuleta();}
+      if (this.canvasRef) { this.dibujarRuleta(); }
     });
 
-    this.aplicarListaPremioChico(this.textoPremioChico());
-    this.aplicarListaPremioGrande(this.textoPremioGrande());
+    const existeGuardado = this.cargarParticipantesGuardados();
+
+    if (existeGuardado) {
+      this.actualizarRuleta();
+    } else {
+      this.aplicarListaPremioChico(this.textoPremioChico());
+      this.aplicarListaPremioGrande(this.textoPremioGrande());
+    }
+
+    if (!localStorage.getItem(this.STORAGE_INICIAL_KEY)) {
+      localStorage.setItem(
+        this.STORAGE_INICIAL_KEY,
+        JSON.stringify({
+          premioChico: this.participantesPremioChico(),
+          premioGrande: this.participantesPremioGrande()
+        })
+      );
+    }
   }
 
   alternarTema(): void {
@@ -152,10 +172,73 @@ URIEL MELO GONZALEZ
 
   private temaGuardado(): Tema {
     try {
-      return localStorage.getItem('ruleta-tema') === 'claro'? 'claro' : 'oscuro';
+      return localStorage.getItem('ruleta-tema') === 'claro' ? 'claro' : 'oscuro';
     } catch {
       return 'oscuro';
     }
+  }
+
+
+
+  private guardarParticipantes(): void {
+    const datos = {
+      premioChico: this.participantesPremioChico(),
+      premioGrande: this.participantesPremioGrande()
+    };
+
+    localStorage.setItem(this.STORAGE_KEY, JSON.stringify(datos));
+  }
+
+  private cargarParticipantesGuardados(): boolean {
+    const guardado = localStorage.getItem(this.STORAGE_KEY);
+    if (!guardado) return false;
+    try {
+      const datos = JSON.parse(guardado);
+      if (
+        !Array.isArray(datos.premioChico) ||
+        !Array.isArray(datos.premioGrande)
+      ) {
+        return false;
+      }
+
+      this.participantesPremioChico.set(datos.premioChico);
+      this.participantesPremioGrande.set(datos.premioGrande);
+      this.textoPremioChico.set(
+        datos.premioChico.map((p: OpcionNavidad) => p.etiqueta).join('\n')
+      );
+      this.textoPremioGrande.set(
+        datos.premioGrande.map((p: OpcionNavidad) => p.etiqueta).join('\n')
+      );
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  abrirModalReinicio(): void {
+    if (this.girando()) return;
+    this.mostrarModalReinicio.set(true);
+  }
+
+  cerrarModalReinicio(): void {
+    this.mostrarModalReinicio.set(false);
+  }
+
+  reiniciarSorteo(): void {
+    const iniciales = localStorage.getItem(this.STORAGE_INICIAL_KEY);
+    if (!iniciales) return;
+    const datos = JSON.parse(iniciales);
+    this.participantesPremioChico.set(datos.premioChico);
+    this.participantesPremioGrande.set(datos.premioGrande);
+    this.textoPremioChico.set(
+      datos.premioChico.map((p: OpcionNavidad) => p.etiqueta).join('\n')
+    );
+    this.textoPremioGrande.set(
+      datos.premioGrande.map((p: OpcionNavidad) => p.etiqueta).join('\n')
+    );
+    this.ganador.set(null);
+    this.mostrarModalReinicio.set(false);
+    this.actualizarRuleta();
   }
 
   ngAfterViewInit(): void {
@@ -175,7 +258,7 @@ URIEL MELO GONZALEZ
       .filter(nombre => nombre.length > 0);
   }
 
-  private crearOpciones(nombres: string[], tipoPremio: TipoPremio ): OpcionNavidad[] {
+  private crearOpciones(nombres: string[], tipoPremio: TipoPremio): OpcionNavidad[] {
     return nombres
       .map(nombre => nombre.trim())
       .filter(nombre => nombre.length > 0)
@@ -212,7 +295,8 @@ URIEL MELO GONZALEZ
     this.anguloActual = 0;
     this.indiceGanador = -1;
     this.ganador.set(null);
-    if (this.canvasRef) {this.dibujarRuleta();}
+    if (this.canvasRef) { this.dibujarRuleta(); }
+    this.guardarParticipantes();
   }
 
   quitarGanadorActual(): void {
@@ -282,7 +366,7 @@ URIEL MELO GONZALEZ
       ctx.moveTo(0, 0);
       ctx.arc(0, 0, radioExterior, inicio, fin);
       ctx.closePath();
-      const grad = ctx.createRadialGradient( 0, 0, radioInterior, 0, 0, radioExterior );
+      const grad = ctx.createRadialGradient(0, 0, radioInterior, 0, 0, radioExterior);
       grad.addColorStop(0, this.mezclar(item.color, 0, 0.35));
       grad.addColorStop(0.6, item.color);
       grad.addColorStop(1, this.mezclar(item.color, 255, 0.14));
@@ -326,14 +410,14 @@ URIEL MELO GONZALEZ
       const xFin = radioExterior - banda - 34 * k;
       const maxAncho = xFin - (radioInterior + 14 * k);
       ctx.fillText(
-        this.ajustarTexto( ctx, item.etiqueta.toUpperCase(), maxAncho ), xFin, 0
+        this.ajustarTexto(ctx, item.etiqueta.toUpperCase(), maxAncho), xFin, 0
       );
       ctx.restore();
     });
 
     ctx.beginPath();
     ctx.arc(0, 0, radioExterior, 0, Math.PI * 2);
-    ctx.arc( 0, 0, radioExterior - banda, 0, Math.PI * 2, true );
+    ctx.arc(0, 0, radioExterior - banda, 0, Math.PI * 2, true);
     ctx.fillStyle = oscuro ? '#06182b' : '#ffffff';
     ctx.fill();
     const rLuz = radioExterior - banda / 2;
@@ -343,14 +427,14 @@ URIEL MELO GONZALEZ
         ? '#FDE68A'
         : '#FCA5A5';
       ctx.beginPath();
-      ctx.arc( Math.cos(a) * rLuz, Math.sin(a) * rLuz, 3.4 * k, 0, Math.PI * 2);
+      ctx.arc(Math.cos(a) * rLuz, Math.sin(a) * rLuz, 3.4 * k, 0, Math.PI * 2);
       ctx.fillStyle = color;
       ctx.shadowColor = color;
       ctx.shadowBlur = 8 * k;
       ctx.fill();
       const m = a + arco / 2;
       ctx.beginPath();
-      ctx.arc( Math.cos(m) * rLuz, Math.sin(m) * rLuz, 1.8 * k, 0, Math.PI * 2);
+      ctx.arc(Math.cos(m) * rLuz, Math.sin(m) * rLuz, 1.8 * k, 0, Math.PI * 2);
       ctx.fillStyle = 'rgba(255,255,255,0.65)';
       ctx.shadowBlur = 0;
       ctx.fill();
@@ -378,7 +462,7 @@ URIEL MELO GONZALEZ
     ctx.fillStyle = brillo;
     ctx.fill();
     ctx.beginPath();
-    ctx.arc( centro, centro, radioInterior - 4 * k, 0, Math.PI * 2);
+    ctx.arc(centro, centro, radioInterior - 4 * k, 0, Math.PI * 2);
     ctx.fillStyle = oscuro ? '#0b1626' : '#ffffff';
     ctx.fill();
     ctx.strokeStyle = 'rgba(252,211,77,0.7)';
@@ -386,7 +470,7 @@ URIEL MELO GONZALEZ
     ctx.stroke();
   }
 
-  private mezclar(hex: string,tono: number,factor: number ): string {
+  private mezclar(hex: string, tono: number, factor: number): string {
     const n = parseInt(hex.slice(1), 16);
     const r = (n >> 16) & 255;
     const g = (n >> 8) & 255;
@@ -406,7 +490,7 @@ URIEL MELO GONZALEZ
     );
   }
 
-  private ajustarTexto(ctx: CanvasRenderingContext2D,texto: string,maxAncho: number ): string {
+  private ajustarTexto(ctx: CanvasRenderingContext2D, texto: string, maxAncho: number): string {
     if (ctx.measureText(texto).width <= maxAncho) {
       return texto;
     }
@@ -430,12 +514,12 @@ URIEL MELO GONZALEZ
     this.audio.inicioGiro();
     const pasoGrados = 360 / total;
     const indice = Math.floor(Math.random() * total);
-    const centroSegmento =indice * pasoGrados + pasoGrados / 2;
+    const centroSegmento = indice * pasoGrados + pasoGrados / 2;
     const vueltasExtra = 360 * 8;
-    const anguloBase =((this.anguloActual % 360) + 360) % 360;
-    const delta =(360 - centroSegmento - anguloBase + 360) % 360;
+    const anguloBase = ((this.anguloActual % 360) + 360) % 360;
+    const delta = (360 - centroSegmento - anguloBase + 360) % 360;
     const inicio = this.anguloActual;
-    const destino =inicio + vueltasExtra + delta;
+    const destino = inicio + vueltasExtra + delta;
     const duracion = 6500;
     const tiempoInicio = performance.now();
     this.ganador.set(null);
@@ -443,11 +527,11 @@ URIEL MELO GONZALEZ
     this.girando.set(true);
     this.ultimoIndiceTick = -1;
     const animar = (ahora: number): void => {
-      const progreso = Math.min((ahora - tiempoInicio) / duracion,1);
+      const progreso = Math.min((ahora - tiempoInicio) / duracion, 1);
       const ease = 1 - Math.pow(1 - progreso, 4);
-      this.anguloActual =inicio + (destino - inicio) * ease;
-      const anguloNormalizado =((360 - (this.anguloActual % 360)) + 360) % 360;
-      const indiceActual =Math.floor(anguloNormalizado / pasoGrados);
+      this.anguloActual = inicio + (destino - inicio) * ease;
+      const anguloNormalizado = ((360 - (this.anguloActual % 360)) + 360) % 360;
+      const indiceActual = Math.floor(anguloNormalizado / pasoGrados);
       if (indiceActual !== this.ultimoIndiceTick) {
         this.ultimoIndiceTick = indiceActual;
         if (ahora - this.ultimoTickMs > 45) {
