@@ -2,6 +2,7 @@
 import { Component, ElementRef, ViewChild, AfterViewInit, OnDestroy, signal, computed, effect, inject} from '@angular/core';
 import { PixelSnow } from '../pixel-snow/pixel-snow';
 import { NavidadAudioService } from '../Services/navidad-audio.service';
+import { NgClass } from '@angular/common';
 export type TipoPremio = 'chico' | 'grande';
 
 export interface OpcionNavidad {
@@ -15,7 +16,7 @@ type Tema = 'oscuro' | 'claro';
 @Component({
   selector: 'app-ruleta',
   standalone: true,
-  imports: [PixelSnow],
+  imports: [PixelSnow, NgClass],
   templateUrl: './ruleta.html',
   styleUrl: './ruleta.css',
 })
