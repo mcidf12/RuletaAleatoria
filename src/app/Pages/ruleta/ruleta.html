@@ -314,16 +314,47 @@
                         class="w-24 sm:w-28 h-auto mx-auto opacity-90">
                     }
                 </div>
-                <br>
+                <br><br>
                 <div class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border shadow-lg" [ngClass]="premio.tipoPremio === 'chico'
         ? 'bg-emerald-500/10 border-emerald-400/40 text-emerald-400'
         : 'bg-amber-400/15 border-amber-400/60 text-amber-300 shadow-amber-500/10'">
 
                     @if (premio.tipoPremio === 'chico') {
+                    <span>
+                        <svg class="w-9 h-9 lg:w-12 lg:h-12 -ml-2 shrink-0 drop-shadow-md" viewBox="0 0 64 64"
+                            fill="none" xmlns="http://w3.org" aria-label="Regalo">
+                            <rect x="12" y="26" width="40" height="32" rx="3" fill="#DC2626" />
+                            <rect x="9" y="19" width="46" height="9" rx="2.5" fill="#EF4444" />
+                            <rect x="28" y="19" width="8" height="39" fill="#FACC15" />
+                            <rect x="12" y="38" width="40" height="7" fill="#FACC15" />
+                            <path d="M32 19C32 19 21 19 19 13C17 7 25 6 30 13L32 19Z" fill="#EAB308" />
+                            <path d="M32 19C32 19 43 19 45 13C47 7 39 6 34 13L32 19Z" fill="#FACC15" />
+                        </svg>
+                    </span>
                     <span class="text-xs font-extrabold uppercase tracking-[0.2em]">
                         Premio chico
                     </span>
                     } @else {
+                    <span>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" class="w-8 h-8">
+                            <defs>
+                                <linearGradient id="trofeoOro" x1="10" y1="5" x2="54" y2="60"
+                                    gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#FFF1A8" />
+                                    <stop offset=".45" stop-color="#E8B83F" />
+                                    <stop offset="1" stop-color="#A66B12" />
+                                </linearGradient>
+                            </defs>
+                            <path d="M17 13H9V23C9 31 14 36 22 37" stroke="url(#trofeoOro)" stroke-width="5" stroke-linecap="round" />
+                            <path d="M47 13H55V23C55 31 50 36 42 37" stroke="url(#trofeoOro)" stroke-width="5" stroke-linecap="round" />
+                            <path d="M17 9H47V24C47 35 40 43 32 43C24 43 17 35 17 24V9Z" fill="url(#trofeoOro)" stroke="#FFF0A6" stroke-width="1.5" />
+                            <path d="M32 14L35.2 21L43 22L37.3 27.2L38.8 35L32 31L25.2 35L26.7 27.2L21 22L28.8 21L32 14Z" fill="#FFF8D8" />
+                            <path d="M27 43V50H37V43" fill="#C58A22" />
+                            <path d="M22 50H42V55H22V50Z" fill="url(#trofeoOro)" stroke="#FFF0A6" stroke-width="1" />
+                            <path d="M18 56H46V60H18V56Z" fill="#A66B12" />
+                        </svg>
+
+                    </span>
                     <span class="text-xs font-extrabold uppercase tracking-[0.2em]">
                         ¡Premio grande!
                     </span>
@@ -338,7 +369,7 @@
 
 
                 <div class="nv-divider mt-4"><span></span><b>❄</b><span></span></div>
-
+                <p class="nv-soft mt-3 text-xs sm:text-sm">¡Felices fiestas les desea el equipo de emenet!</p>
 
 
                 <button type="button" class="nv-btn-primary mt-5 inline-flex items-center justify-center gap-2.5"
