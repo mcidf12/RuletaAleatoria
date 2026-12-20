@@ -1,14 +1,13 @@
-import { Component, ElementRef, ViewChild, AfterViewInit, OnDestroy, signal, computed, effect, inject } from '@angular/core';
+
+import { Component, ElementRef, ViewChild, AfterViewInit, OnDestroy, signal, computed, effect, inject} from '@angular/core';
 import { PixelSnow } from '../pixel-snow/pixel-snow';
 import { NavidadAudioService } from '../Services/navidad-audio.service';
+export type TipoPremio = 'chico' | 'grande';
+
 export interface OpcionNavidad {
   etiqueta: string;
   color: string;
-}
-
-export interface ImagenLateral {
-  url: string;
-  alt: string;
+  tipoPremio: TipoPremio;
 }
 
 type Tema = 'oscuro' | 'claro';
@@ -27,77 +26,132 @@ export class Ruleta implements AfterViewInit, OnDestroy {
   @ViewChild('wheelCanvas', { static: true })
   canvasRef!: ElementRef<HTMLCanvasElement>;
 
-  // Participantes
+  participantesPremioChico = signal<OpcionNavidad[]>([]);
+  participantesPremioGrande = signal<OpcionNavidad[]>([]);
+
+  textoPremioChico = signal<string>(`
+AARON JOSUE ORTEGA ACERO
+ALVARO HERNANDEZ RAMOS
+ANAYELI MARLEM CASTRO MENDOZA
+BRENDA OCAMPO ROSALES
+CESAR CAZARES DOROTEO
+CLARA TEPETLA VALERO
+CRISTIAN FERREYRA HINOJOSA
+EMANUEL SENOBIO BARTOLO
+HECTOR RAMON GARCIA ZAMORA
+HELEN VANESSA NESTOR IBARRA
+ISAAC GREGORIO PALMA ACERO
+JORGE ANGEL DE LOS SANTOS REYES
+JOSE LUIS SEGURA ORDOÑEZ
+JUAN JOSE PALMA ACERO
+JULIO CESAR CERVANTES LOPEZ
+KEVIN ALEXIS VILLA ROMERO
+LIZETH HERNANDEZ ANDRADE
+MIGUEL ANGEL HERNANDEZ SERRANO
+RICARDO SERAFIN GARCIA
+ROSENDO ENRIQUEZ FRIAS
+RUBEN GOMEZ TORRES
+RUBEN JADIEL CONTRERAS PULIDO
+ULISES SANCHEZ LAGUNAS
+YORMAN SANCHEZ ARELLANO
+`);
+
+  textoPremioGrande = signal<string>(`
+ALDO ROMERO ITURBE
+ALFREDO AURELIANO MANUEL
+ANAID PADILLA GARCIA
+AXEL YUNUAN FERRUSQUILLA CRUZ
+BRAYAN SAMANIEGO AGUILAR
+CESAR IVAN RIVERA CASTRO
+CHRISTIAN GEOVANNY HUERTAS NOLASCO
+DANA SHERLYN BELTRAN SOSA
+DANIEL ORTEGA SANCHEZ
+DANIEL ROSAS RODRIGUEZ
+DULCE LORENA REYES ARMAS
+EDMUNDO MELO CAMPOS
+EMMANUEL GUZMAN SALINAS
+GEOVANI MEDINA SALAZAR
+GUSTAVO MICHUA CORTES
+HANS OWEN MORALES
+HERMENEGILDO PEÑA CARBAJAL
+IVONNE GARCIA NUNEZ
+JESUS ALEXIS BARRERA ROSAS
+JESUS BELTRAN LOPEZ
+JESUS MICHUA CORTES
+JOSE ANTONIO MELO GONZALEZ
+JOSUE ORDOÑEZ VALENCIA
+JUAN ALBERTO NAVA GARDUÑO
+JUAN ANTONIO ROSAS MOLINA
+JUAN MANUEL MUNGUIA LOPEZ
+JUDITH JIMENEZ CASTAÑEDA
+LEANDRO SEGURA SILES
+LEONARDO MORA BLANCARTE
+LUCIO ROSAS MOLINA
+LUIS ADRIAN HERNANDEZ HERNANDEZ
+LUIS ANTHUAN BERNAL MARCIAL
+LUIS FELIPE LOPEZ MELO
+LUIS NATONIO BANDERA MENDOZA
+MARCOS CID FLORES
+MARIA GUADALUPE LUCIO GUILLERMO
+MAX VARGAS SANTIAGO
+MIGUEL ANGEL MEJIA GARCIA
+MIGUEL ANGEL ROMERO ITURBE
+MILTON GEOVANNI HUERTAS NOLASCO
+OSCAR OCAMPO RIVERA
+OSCAR SORIANO JUAREZ
+OSVALDO REYNOSO AGUILAR
+ULISES CUEVAS MELO
+URIEL MELO GONZALEZ
+`);
+
   opciones = signal<OpcionNavidad[]>([]);
-
-  textoNombres = signal<string>(`• Maximiliano Alejandro Bustamante Castellanos
-María Fernanda Guadalupe Hernández Villalobos
-Francisco Javier de Jesús Domínguez Montemayor
-Valentina Montserrat Rodríguez Santillana
-José Antonio Sebastián Gutiérrez Altamirano
-Sofía Alejandra Estefanía Mendoza Valenzuela
-Carlos Eduardo Patricio Velázquez Covarrubias
-Gabriela Constanza del Carmen Ramírez Arredondo
-Juan Pablo Ignacio Figueroa Echeverría`);
-
   mostrarEditor = signal(false);
 
-  // Estado de la ruleta
   girando = signal(false);
   ganador = signal<OpcionNavidad | null>(null);
   sonidoActivo = signal(true);
 
-  // Tema claro / oscuro (se recuerda en localStorage)
   tema = signal<Tema>(this.temaGuardado());
   esOscuro = computed(() => this.tema() === 'oscuro');
 
-  // Decoración (guirnalda de luces y confeti del modal)
   readonly luces = Array.from({ length: 28 }, (_, i) => i);
   readonly confeti = Array.from({ length: 36 }, (_, i) => i);
 
-  // Configuración visual
   private readonly TAMANO = 720;
+  private readonly PALETA = ['#C8102E','#0F7B4F','#0B4E94','#E0A526'];
 
-  // Rojo, verde, azul emenet y dorado
-  private readonly PALETA = ['#C8102E', '#0F7B4F', '#0B4E94', '#E0A526'];
-
-  // Símbolos que acompañan a cada nombre
-  private readonly SIMBOLOS = ['❄\uFE0E', '✦', '❅'];
+  private readonly SIMBOLOS = ['❄\uFE0E','✦','❅'];
 
   private anguloActual = 0;
   private indiceGanador = -1;
-
   private animacionId: number | null = null;
   private ultimoIndiceTick = -1;
   private ultimoTickMs = 0;
 
   constructor() {
-    // Sincroniza el botón de sonido con el servicio de audio
-    effect(() => {
-      this.audio.activo = this.sonidoActivo();
-    });
 
-    // Redibuja la rueda al cambiar de tema
+    effect(() => {this.audio.activo = this.sonidoActivo();});
+
     effect(() => {
       this.tema();
-      if (this.canvasRef) this.dibujarRuleta();
+      if (this.canvasRef) {this.dibujarRuleta();}
     });
 
-    this.aplicarListaDesdeTexto(this.textoNombres());
+    this.aplicarListaPremioChico(this.textoPremioChico());
+    this.aplicarListaPremioGrande(this.textoPremioGrande());
   }
 
   alternarTema(): void {
     const nuevo: Tema = this.esOscuro() ? 'claro' : 'oscuro';
     this.tema.set(nuevo);
-
     try {
       localStorage.setItem('ruleta-tema', nuevo);
-    } catch {  }
+    } catch { }
   }
 
   private temaGuardado(): Tema {
     try {
-      return localStorage.getItem('ruleta-tema') === 'claro' ? 'claro' : 'oscuro';
+      return localStorage.getItem('ruleta-tema') === 'claro'? 'claro' : 'oscuro';
     } catch {
       return 'oscuro';
     }
@@ -113,53 +167,75 @@ Juan Pablo Ignacio Figueroa Echeverría`);
     }
   }
 
-  aplicarListaDesdeTexto(raw: string): void {
-    if (this.girando()) return;
-    this.textoNombres.set(raw);
-    const nombres = raw
+  private obtenerNombres(raw: string): string[] {
+    return raw
       .split(/[\n,]+/)
       .map(nombre => nombre.trim())
       .filter(nombre => nombre.length > 0);
-
-    this.cargarNombres(nombres);
   }
 
-  cargarNombres(nombres: string[]): void {
-    if (this.girando()) return;
-
-    const lista = nombres
+  private crearOpciones(nombres: string[], tipoPremio: TipoPremio ): OpcionNavidad[] {
+    return nombres
       .map(nombre => nombre.trim())
       .filter(nombre => nombre.length > 0)
-      .map((nombre, i, arr) => {
-        let color = this.PALETA[i % this.PALETA.length];
-        // Evita que el último y el primer sector tengan el mismo color
-        if (i === arr.length - 1 && arr.length > 1 && i % this.PALETA.length === 0) {
-          color = this.PALETA[1];
-        }
-        return { etiqueta: nombre, color };
-      });
+      .map((nombre, i) => ({
+        etiqueta: nombre, color: this.PALETA[i % this.PALETA.length], tipoPremio
+      }));
+  }
 
-    this.opciones.set(lista);
+  aplicarListaPremioChico(raw: string): void {
+    if (this.girando()) return;
+    this.textoPremioChico.set(raw);
+    const nombres = this.obtenerNombres(raw);
+    this.participantesPremioChico.set(
+      this.crearOpciones(nombres, 'chico')
+    );
+    this.actualizarRuleta();
+  }
+  aplicarListaPremioGrande(raw: string): void {
+    if (this.girando()) return;
+    this.textoPremioGrande.set(raw);
+    const nombres = this.obtenerNombres(raw);
+    this.participantesPremioGrande.set(
+      this.crearOpciones(nombres, 'grande')
+    );
+    this.actualizarRuleta();
+  }
+
+  private actualizarRuleta(): void {
+    const todosLosParticipantes = [
+      ...this.participantesPremioChico(),
+      ...this.participantesPremioGrande()
+    ];
+    this.opciones.set(todosLosParticipantes);
     this.anguloActual = 0;
     this.indiceGanador = -1;
     this.ganador.set(null);
-
-    if (this.canvasRef) {
-      this.dibujarRuleta();
-    }
+    if (this.canvasRef) {this.dibujarRuleta();}
   }
 
   quitarGanadorActual(): void {
-    if (this.girando() || this.indiceGanador < 0) return;
-    const restantes = [...this.opciones()];
-    restantes.splice(this.indiceGanador, 1);
-    this.textoNombres.set(
-      restantes.map(opcion => opcion.etiqueta).join('\n')
-    );
+    if (this.girando()) return;
+    if (this.indiceGanador < 0) return;
+    const ganadorActual = this.opciones()[this.indiceGanador];
+    if (!ganadorActual) return;
+    if (ganadorActual.tipoPremio === 'chico') {
+      const restantes = this.participantesPremioChico()
+        .filter(participante => participante !== ganadorActual);
+      this.participantesPremioChico.set(restantes);
+      this.textoPremioChico.set(
+        restantes.map(participante => participante.etiqueta).join('\n')
+      );
+    } else {
 
-    this.cargarNombres(
-      restantes.map(opcion => opcion.etiqueta)
-    );
+      const restantes = this.participantesPremioGrande()
+        .filter(participante => participante !== ganadorActual);
+      this.participantesPremioGrande.set(restantes);
+      this.textoPremioGrande.set(
+        restantes.map(participante => participante.etiqueta).join('\n')
+      );
+    }
+    this.actualizarRuleta();
   }
 
   private dibujarRuleta(): void {
@@ -170,7 +246,7 @@ Juan Pablo Ignacio Figueroa Echeverría`);
     const items = this.opciones();
     const total = items.length;
     const size = this.TAMANO;
-    const k = size / 620; // factor de escala para mantener proporciones
+    const k = size / 620;
     const dpr = window.devicePixelRatio || 1;
     if (canvas.width !== Math.round(size * dpr)) {
       canvas.width = Math.round(size * dpr);
@@ -198,120 +274,110 @@ Juan Pablo Ignacio Figueroa Echeverría`);
     ctx.save();
     ctx.translate(centro, centro);
     ctx.rotate(this.anguloActual * Math.PI / 180);
-
-    // ---- Sectores ----
     items.forEach((item, i) => {
-
       const inicio = i * arco - Math.PI / 2;
       const fin = inicio + arco;
       ctx.beginPath();
       ctx.moveTo(0, 0);
       ctx.arc(0, 0, radioExterior, inicio, fin);
       ctx.closePath();
-
-      const grad = ctx.createRadialGradient(0, 0, radioInterior, 0, 0, radioExterior);
+      const grad = ctx.createRadialGradient( 0, 0, radioInterior, 0, 0, radioExterior );
       grad.addColorStop(0, this.mezclar(item.color, 0, 0.35));
       grad.addColorStop(0.6, item.color);
       grad.addColorStop(1, this.mezclar(item.color, 255, 0.14));
-
       ctx.fillStyle = grad;
       ctx.fill();
-
-      // Separador
       ctx.beginPath();
-      ctx.moveTo(Math.cos(inicio) * radioInterior, Math.sin(inicio) * radioInterior);
-      ctx.lineTo(Math.cos(inicio) * radioExterior, Math.sin(inicio) * radioExterior);
+      ctx.moveTo(
+        Math.cos(inicio) * radioInterior,
+        Math.sin(inicio) * radioInterior
+      );
+      ctx.lineTo(
+        Math.cos(inicio) * radioExterior,
+        Math.sin(inicio) * radioExterior
+      );
       ctx.strokeStyle = 'rgba(255,255,255,0.35)';
       ctx.lineWidth = 1.5 * k;
       ctx.stroke();
-
-      // Contenido del sector
       ctx.save();
       ctx.rotate(inicio + arco / 2);
       ctx.textBaseline = 'middle';
-
       const claro = this.esColorClaro(item.color);
-
-      // Símbolo navideño
       ctx.textAlign = 'center';
       ctx.font = `${Math.round(17 * k)}px Arial`;
-      ctx.fillStyle = claro ? 'rgba(58,36,0,0.75)' : 'rgba(255,255,255,0.8)';
-      ctx.fillText( this.SIMBOLOS[i % this.SIMBOLOS.length], radioExterior - banda - 14 * k, 0);
-
-      // Nombre
-      const fontSize = Math.max( 10 * k, Math.min(24 * k, Math.floor(arco * radioExterior * 0.4)) );
-
+      ctx.fillStyle = claro
+        ? 'rgba(58,36,0,0.75)'
+        : 'rgba(255,255,255,0.8)';
+      ctx.fillText(
+        this.SIMBOLOS[i % this.SIMBOLOS.length],
+        radioExterior - banda - 14 * k, 0
+      );
+      const fontSize = Math.max(
+        10 * k, Math.min(24 * k, Math.floor(arco * radioExterior * 0.4))
+      );
       ctx.textAlign = 'right';
       ctx.font = `bold ${fontSize}px Arial`;
       ctx.fillStyle = claro ? '#3a2400' : '#ffffff';
-
       if (!claro) {
         ctx.shadowColor = 'rgba(0,0,0,0.55)';
         ctx.shadowBlur = 3 * k;
       }
-
       const xFin = radioExterior - banda - 34 * k;
       const maxAncho = xFin - (radioInterior + 14 * k);
-
-      ctx.fillText( this.ajustarTexto(ctx, item.etiqueta.toUpperCase(), maxAncho), xFin, 0 );
+      ctx.fillText(
+        this.ajustarTexto( ctx, item.etiqueta.toUpperCase(), maxAncho ), xFin, 0
+      );
       ctx.restore();
     });
 
-    // ---- Banda exterior con "luces" ----
     ctx.beginPath();
     ctx.arc(0, 0, radioExterior, 0, Math.PI * 2);
-    ctx.arc(0, 0, radioExterior - banda, 0, Math.PI * 2, true);
+    ctx.arc( 0, 0, radioExterior - banda, 0, Math.PI * 2, true );
     ctx.fillStyle = oscuro ? '#06182b' : '#ffffff';
     ctx.fill();
-
     const rLuz = radioExterior - banda / 2;
-
     for (let i = 0; i < total; i++) {
       const a = i * arco - Math.PI / 2;
-      const color = i % 2 === 0 ? '#FDE68A' : '#FCA5A5';
-
+      const color = i % 2 === 0
+        ? '#FDE68A'
+        : '#FCA5A5';
       ctx.beginPath();
-      ctx.arc(Math.cos(a) * rLuz, Math.sin(a) * rLuz, 3.4 * k, 0, Math.PI * 2);
+      ctx.arc( Math.cos(a) * rLuz, Math.sin(a) * rLuz, 3.4 * k, 0, Math.PI * 2);
       ctx.fillStyle = color;
       ctx.shadowColor = color;
       ctx.shadowBlur = 8 * k;
       ctx.fill();
-
-      // Luz pequeña en medio de cada sector
       const m = a + arco / 2;
       ctx.beginPath();
-      ctx.arc(Math.cos(m) * rLuz, Math.sin(m) * rLuz, 1.8 * k, 0, Math.PI * 2);
+      ctx.arc( Math.cos(m) * rLuz, Math.sin(m) * rLuz, 1.8 * k, 0, Math.PI * 2);
       ctx.fillStyle = 'rgba(255,255,255,0.65)';
       ctx.shadowBlur = 0;
       ctx.fill();
     }
-
     ctx.shadowBlur = 0;
     ctx.restore();
-
-    // ---- Borde dorado ----
     ctx.beginPath();
     ctx.arc(centro, centro, radioExterior, 0, Math.PI * 2);
     ctx.strokeStyle = oscuro ? '#FCD34D' : '#D4A017';
     ctx.lineWidth = 3 * k;
     ctx.stroke();
-
-    // ---- Brillo de cristal (fijo, no gira) ----
     const brillo = ctx.createRadialGradient(
-      centro * 0.72, centro * 0.6, 0,
-      centro * 0.72, centro * 0.6, radioExterior * 0.95
+      centro * 0.72,
+      centro * 0.6,
+      0,
+      centro * 0.72,
+      centro * 0.6,
+      radioExterior * 0.95
     );
+
     brillo.addColorStop(0, 'rgba(255,255,255,0.22)');
     brillo.addColorStop(1, 'rgba(255,255,255,0)');
-
     ctx.beginPath();
     ctx.arc(centro, centro, radioExterior, 0, Math.PI * 2);
     ctx.fillStyle = brillo;
     ctx.fill();
-
-    // ---- Centro (queda detrás del botón GIRAR) ----
     ctx.beginPath();
-    ctx.arc(centro, centro, radioInterior - 4 * k, 0, Math.PI * 2);
+    ctx.arc( centro, centro, radioInterior - 4 * k, 0, Math.PI * 2);
     ctx.fillStyle = oscuro ? '#0b1626' : '#ffffff';
     ctx.fill();
     ctx.strokeStyle = 'rgba(252,211,77,0.7)';
@@ -319,35 +385,31 @@ Juan Pablo Ignacio Figueroa Echeverría`);
     ctx.stroke();
   }
 
-  /** Mezcla un color hex con un tono (0 = negro, 255 = blanco). */
-  private mezclar(hex: string, tono: number, factor: number): string {
+  private mezclar(hex: string,tono: number,factor: number ): string {
     const n = parseInt(hex.slice(1), 16);
     const r = (n >> 16) & 255;
     const g = (n >> 8) & 255;
     const b = n & 255;
-    const m = (c: number) => Math.round(c + (tono - c) * factor);
+    const m = (c: number) =>
+      Math.round(c + (tono - c) * factor);
     return `rgb(${m(r)}, ${m(g)}, ${m(b)})`;
   }
 
-  /** Indica si el color es claro (para usar texto oscuro encima). */
   private esColorClaro(hex: string): boolean {
     const n = parseInt(hex.slice(1), 16);
     const r = (n >> 16) & 255;
     const g = (n >> 8) & 255;
     const b = n & 255;
-    return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.6;
+    return (
+      (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.6
+    );
   }
 
-  private ajustarTexto(
-    ctx: CanvasRenderingContext2D,
-    texto: string,
-    maxAncho: number
-  ): string {
+  private ajustarTexto(ctx: CanvasRenderingContext2D,texto: string,maxAncho: number ): string {
     if (ctx.measureText(texto).width <= maxAncho) {
       return texto;
     }
     let resultado = texto;
-
     while (
       resultado.length > 3 &&
       ctx.measureText(resultado + '…').width > maxAncho
@@ -357,23 +419,22 @@ Juan Pablo Ignacio Figueroa Echeverría`);
 
     return resultado + '…';
   }
- 
-  girar(): void {
 
+  girar(): void {
     if (this.girando()) return;
     const items = this.opciones();
     const total = items.length;
     if (total < 2) return;
-    // Se llama dentro del click, así el navegador permite el audio
+    // Inicia el sonido.
     this.audio.inicioGiro();
     const pasoGrados = 360 / total;
     const indice = Math.floor(Math.random() * total);
-    const centroSegmento = indice * pasoGrados + pasoGrados / 2;
+    const centroSegmento =indice * pasoGrados + pasoGrados / 2;
     const vueltasExtra = 360 * 8;
-    const anguloBase = ((this.anguloActual % 360) + 360) % 360;
-    const delta = (360 - centroSegmento - anguloBase + 360) % 360;
+    const anguloBase =((this.anguloActual % 360) + 360) % 360;
+    const delta =(360 - centroSegmento - anguloBase + 360) % 360;
     const inicio = this.anguloActual;
-    const destino = inicio + vueltasExtra + delta;
+    const destino =inicio + vueltasExtra + delta;
     const duracion = 6500;
     const tiempoInicio = performance.now();
     this.ganador.set(null);
@@ -381,15 +442,13 @@ Juan Pablo Ignacio Figueroa Echeverría`);
     this.girando.set(true);
     this.ultimoIndiceTick = -1;
     const animar = (ahora: number): void => {
-      const progreso = Math.min( (ahora - tiempoInicio) / duracion,1 );
-      // Desaceleración progresiva
+      const progreso = Math.min((ahora - tiempoInicio) / duracion,1);
       const ease = 1 - Math.pow(1 - progreso, 4);
-      this.anguloActual = inicio + (destino - inicio) * ease;
-      // Detectar cambio de sector bajo el puntero
-      const anguloNormalizado = ((360 - (this.anguloActual % 360)) + 360) % 360;
-      const indiceActual = Math.floor(anguloNormalizado / pasoGrados);
-      if (indiceActual !== this.ultimoIndiceTick) { this.ultimoIndiceTick = indiceActual;
-        // Limita a un tick cada 45 ms para que no suene a ruido al inicio
+      this.anguloActual =inicio + (destino - inicio) * ease;
+      const anguloNormalizado =((360 - (this.anguloActual % 360)) + 360) % 360;
+      const indiceActual =Math.floor(anguloNormalizado / pasoGrados);
+      if (indiceActual !== this.ultimoIndiceTick) {
+        this.ultimoIndiceTick = indiceActual;
         if (ahora - this.ultimoTickMs > 45) {
           this.ultimoTickMs = ahora;
           this.audio.tick();
